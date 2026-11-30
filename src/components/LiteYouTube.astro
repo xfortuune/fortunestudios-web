@@ -1,0 +1,68 @@
+---
+/* YouTube facade: shows a static thumbnail; the real iframe (youtube-nocookie) loads only on click. */
+interface Props { id: string; title: string; note: string }
+const { id, title, note } = Astro.props;
+---
+<figure class="yt">
+  <button type="button" class="yt-btn" data-yt={id} data-yt-title={title}>
+    <img
+      src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+      alt=""
+      width="480"
+      height="360"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="yt-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+    </span>
+    <span class="sr-only">{title}</span>
+  </button>
+  <figcaption class="yt-note">{note}</figcaption>
+</figure>
+
+<style is:global>
+  .yt {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .yt-btn,
+  .yt iframe {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    padding: 0;
+    border-radius: var(--radius-media);
+    overflow: hidden;
+    background: var(--graphite);
+    cursor: pointer;
+  }
+  .yt-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .yt-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: -2.25rem 0 0 -2.25rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--graphite);
+    transition: transform 0.15s ease;
+  }
+  .yt-btn:hover .yt-play {
+    transform: scale(1.08);
+  }
+  .yt-note {
+    font-size: var(--step--1);
+    color: var(--dust);
+  }
+</style>

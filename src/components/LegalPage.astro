@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import DarkBand from './DarkBand.astro';
+import site from '../../data/site.json';
+import { t, fill, esc, legalPath, homePath } from '../lib/i18n.js';
+
+interface Props { lang: 'en' | 'es'; page: 'notice' | 'privacy' | 'cookies' }
+const { lang, page } = Astro.props;
+const s = t(lang);
+const meta = s.legal.pages[page];
+const other = lang === 'en' ? 'es' : 'en';
+
+const docs = import.meta.glob('/data/legal/*/*.md', { eager: true });
+const doc = docs[`/data/legal/${lang}/${page}.md`];
+if (!doc) throw new Error(`Missing data/legal/${lang}/${page}.md`);
+
+const a = site.analytics;
+const analyticsName = { umami: 'Umami Analytics', plausible: 'Plausible Analytics', ga4: 'Google Analytics 4', none: lang === 'es' ? 'ningún servicio' : 'no service' }[a.provider] ?? a.provider;
+const newsletterName = { brevo: 'Brevo (Sendinblue SAS, Francia/France)', mailchimp: 'Mailchimp (Intuit Inc., EE. UU./USA)', convertkit: 'Kit / ConvertKit (EE. UU./USA)', none: '—' }[site.newsletter.provider] ?? site.newsletter.provider;
+const registry = site.legal.registry ? `<li><strong>${lang === 'es' ? 'Datos registrales' : 'Registry'}:</strong> ${esc(site.legal.registry)}</li>` : '';
+
+const raw = await doc.compiledContent();
+const html = raw
+  .replaceAll('{{owner}}', esc(site.legal.owner))
+  .replaceAll('{{taxId}}', esc(site.legal.taxId))
+  .replaceAll('{{address}}', esc(site.legal.address))
+  .replaceAll('{{email}}', `<a href="mailto:${site.emails.contact}">${site.emails.contact}</a>`)
+  .replaceAll('{{domain}}', esc(site.url.replace(/^https?:\/\//, '')))
+  .replaceAll('{{analytics}}', esc(analyticsName))
+  .replaceAll('{{newsletter}}', esc(newsletterName))
+  .replace(/<p>\{\{registry\}\}<\/p>|\{\{registry\}\}/g, registry);
+
+const date = new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', { dateStyle: 'long' }).format(new Date(doc.frontmatter.updated));
+---
+<Base
+  lang={lang}
+  title={`${meta.title} | ${site.name}`}
+  description={meta.description}
+  path={legalPath(lang, page)}
+  alternates={{ en: legalPath('en', page), es: legalPath('es', page) }}
+>
+  <Header lang={lang} switchPath={legalPath(other, page)} />
+  <main id="main" tabindex="-1" class="section">
+    <article class="wrap legal">
+      <p><a href={homePath(lang)}>{s.legal.back}</a></p>
+      <h1 class="display legal-title">{meta.title}</h1>
+      <p class="muted">{fill(s.legal.updated, { date })}</p>
+      <div class="legal-body" set:html={html} />
+    </article>
+  </main>
+  <DarkBand lang={lang} showSections={false} />
+</Base>
+
+<style is:global>
+  .legal {
+    max-width: 48rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .legal-title {
+    font-size: var(--step-3);
+    margin-top: 1rem;
+  }
+  .legal-body > * + * {
+    margin-top: 1rem;
+  }
+  .legal-body h2 {
+    margin-top: 2.5rem;
+    font-size: var(--step-1);
+    font-weight: 800;
+    font-stretch: var(--wide);
+  }
+  .legal-body ul {
+    padding-left: 1.25rem;
+  }
+  .legal-body blockquote {
+    padding: 1rem 1.25rem;
+    border: 1.5px dashed var(--dust);
+    border-radius: 10px;
+  }
+  .legal-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+    display: block;
+    overflow-x: auto;
+  }
+  .legal-body th,
+  .legal-body td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.6rem 0.75rem 0.6rem 0;
+    border-bottom: 1px solid var(--mist);
+    min-width: 8rem;
+  }
+</style>

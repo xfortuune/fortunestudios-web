@@ -1,0 +1,179 @@
+---
+import Logo from './Logo.astro';
+import { t, homePath } from '../lib/i18n.js';
+import { featuredGame } from '../lib/games.js';
+
+interface Props {
+  lang: 'en' | 'es';
+  /** Path of this page in the other language. */
+  switchPath: string;
+  onHome?: boolean;
+}
+const { lang, switchPath, onHome = false } = Astro.props;
+const s = t(lang);
+const otherLang = lang === 'en' ? 'es' : 'en';
+const base = onHome ? '' : homePath(lang);
+const links = [
+  { href: `${base}#games`, label: s.nav.games },
+  { href: `${base}#studio`, label: s.nav.studio },
+  { href: `${base}#press`, label: s.nav.press },
+  { href: `${base}#faq`, label: s.nav.faq },
+  { href: `${base}#contact`, label: s.nav.contact },
+];
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={homePath(lang)} aria-label={s.nav.home}>
+      <Logo size={30} />
+      <span class="brand-name">FortuneStudios</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label={s.nav.label}>
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang" href={switchPath} hreflang={otherLang} lang={otherLang}>{otherLang.toUpperCase()}<span class="sr-only"> {s.nav.switchLangLabel}</span></a>
+      <a class="btn btn-primary header-cta" href={`${base}#games`} data-event="play_click" data-game={featuredGame.slug} data-location="header">{s.nav.play}</a>
+      <details class="nav-mobile">
+        <summary>{s.nav.menu}</summary>
+        <nav aria-label={s.nav.menu}>
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--lunar);
+    border-bottom: 1px solid var(--mist);
+  }
+  .header-inner {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    margin-right: auto;
+    min-height: 44px;
+  }
+  .brand-name {
+    font-weight: 800;
+    font-stretch: var(--wide);
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+  .nav-desktop ul,
+  .nav-mobile ul {
+    list-style: none;
+    display: flex;
+    gap: 0.25rem;
+  }
+  .nav-desktop a,
+  .nav-mobile a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.7rem;
+    text-decoration: none;
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--dust);
+  }
+  .nav-desktop a:hover,
+  .nav-mobile a:hover {
+    color: var(--graphite);
+    text-decoration: underline;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: var(--step--1);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .lang:hover {
+    text-decoration: underline;
+  }
+  .header-cta {
+    min-height: 2.5rem;
+    padding: 0.5rem 1.1rem;
+    font-size: var(--step--1);
+  }
+  .nav-mobile {
+    position: relative;
+  }
+  .nav-mobile summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.6rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .nav-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-mobile nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.6rem);
+    min-width: 12rem;
+    padding: 0.5rem;
+    background: var(--lunar-raised);
+    border: 1.5px solid var(--graphite);
+    border-radius: 12px;
+  }
+  .nav-mobile ul {
+    flex-direction: column;
+  }
+  .nav-mobile a {
+    width: 100%;
+    color: var(--graphite);
+    font-size: var(--step-0);
+  }
+  @media (max-width: 899px) {
+    .nav-desktop {
+      display: none;
+    }
+  }
+  @media (min-width: 900px) {
+    .nav-mobile {
+      display: none;
+    }
+  }
+  @media (max-width: 380px) {
+    .brand-name {
+      font-size: 0.95rem;
+    }
+    .header-cta {
+      display: none;
+    }
+  }
+</style>

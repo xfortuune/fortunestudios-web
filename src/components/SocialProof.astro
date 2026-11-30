@@ -1,0 +1,81 @@
+---
+/* Shown only when data/site.json → features.socialProof is true. Empty lists are skipped. */
+import site from '../../data/site.json';
+import { t } from '../lib/i18n.js';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const s = t(lang).socialProof;
+const on = site.features.socialProof;
+---
+{on && (
+  <section class="section proof" id="players" aria-labelledby="proof-title">
+    <div class="wrap">
+      <h2 id="proof-title" class="display h2 proof-title">{s.title}</h2>
+      {s.stats.length > 0 && (
+        <dl class="stats">
+          {s.stats.map((x) => <div><dt class="muted">{x.label}</dt><dd class="display">{x.value}</dd></div>)}
+        </dl>
+      )}
+      {s.quotes.length > 0 && (
+        <ul class="quotes">
+          {s.quotes.map((q) => (
+            <li>
+              <figure>
+                <blockquote><p>“{q.text}”</p></blockquote>
+                <figcaption class="muted">{q.author}, {q.source}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
+      {s.awards.length > 0 && (
+        <ul class="awards">
+          {s.awards.map((a) => <li><strong>{a.name}</strong> <span class="muted">{a.year}</span></li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .proof {
+    border-top: 1px solid var(--mist);
+  }
+  .proof-title {
+    margin-bottom: 2.5rem;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 4rem;
+    margin-bottom: 3rem;
+  }
+  .stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .stats dd {
+    font-size: var(--step-3);
+  }
+  .quotes {
+    list-style: none;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  }
+  .quotes blockquote {
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .quotes figcaption {
+    margin-top: 0.75rem;
+  }
+  .awards {
+    list-style: none;
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+  }
+</style>

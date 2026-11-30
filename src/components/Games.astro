@@ -1,0 +1,334 @@
+---
+import { Picture } from 'astro:assets';
+import GameLinks from './GameLinks.astro';
+import GameModal from './GameModal.astro';
+import { t, fill } from '../lib/i18n.js';
+import { games, featuredGame, gameImage, gameName, primaryLink, withUtm } from '../lib/games.js';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const s = t(lang);
+const g = s.games;
+const others = games.filter((x) => x !== featuredGame);
+const fName = gameName(featuredGame, lang);
+const fLink = primaryLink(featuredGame);
+---
+<section class="section games" id="games" aria-labelledby="games-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="games-title" class="display h2">{g.title}</h2>
+      <p class="lede">{g.intro}</p>
+    </div>
+
+    <article class="featured" aria-labelledby={`featured-${featuredGame.slug}`}>
+      <div class="featured-text">
+        <span class={`status status-${featuredGame.status}`}>{g.status[featuredGame.status]}</span>
+        <h3 class="display featured-name" id={`featured-${featuredGame.slug}`}>{fName}</h3>
+        <p class="featured-tagline">{featuredGame.tagline[lang]}</p>
+        <p class="muted">{featuredGame.description[lang]}</p>
+        <p class="meta muted">{featuredGame.genre[lang]}{featuredGame.platforms.length > 0 && <>, {featuredGame.platforms.join(', ')}</>}</p>
+        <div class="btn-row">
+          <GameLinks game={featuredGame} lang={lang} location="featured" />
+          <button type="button" class="btn-text" data-dialog-open={`game-${featuredGame.slug}`} aria-haspopup="dialog">
+            {g.details}<span class="sr-only">: {fName}</span>
+          </button>
+        </div>
+      </div>
+      <button type="button" class="featured-media" data-dialog-open={`game-${featuredGame.slug}`} aria-haspopup="dialog" aria-label={fill(g.detailsLabel, { name: fName })}>
+        <Picture
+          src={gameImage(featuredGame.cover)}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[400, 640, 960, 1280]}
+          sizes="(min-width: 1100px) 680px, (min-width: 900px) 58vw, 92vw"
+          alt={fill(g.coverAlt, { name: fName, tagline: featuredGame.tagline[lang] })}
+          loading="lazy"
+          decoding="async"
+        />
+      </button>
+    </article>
+
+    <ul class="game-list">
+      {others.map((game) => {
+        const name = gameName(game, lang);
+        return (
+          <li class="game-row">
+            <div class="row-thumb" data-dialog-open={`game-${game.slug}`}>
+              <Picture
+                src={gameImage(game.cover)}
+                formats={['avif']}
+          fallbackFormat="webp"
+                widths={[240, 480]}
+                sizes="(min-width: 900px) 200px, 40vw"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="row-main">
+              <h3 class="display row-name">
+                <button type="button" class="row-open" data-dialog-open={`game-${game.slug}`} aria-haspopup="dialog">{name}</button>
+              </h3>
+              <p class="muted row-tagline">{game.tagline[lang]}</p>
+            </div>
+            <p class="row-platforms muted">{game.platforms.length > 0 ? game.platforms.join(', ') : g.releaseTba}</p>
+            <p class="row-status"><span class={`status status-${game.status}`}>{g.status[game.status]}</span></p>
+            <div class="row-cta"><GameLinks game={game} lang={lang} location="list" size="small" /></div>
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="games-after">
+      <p>{fill(g.after, { name: fName })}</p>
+      {fLink && (
+        <a class="btn btn-primary" href={withUtm(fLink.url, featuredGame.slug)} target="_blank" rel="noopener" data-utm data-event={fLink.store === 'web' ? 'play_click' : 'store_click'} data-game={featuredGame.slug} data-store={fLink.store} data-location="after-games">
+          {fill(g.afterCta, { name: fName })}<span class="sr-only"> ({lang === 'es' ? 'abre en una pestaña nueva' : 'opens in a new tab'})</span>
+        </a>
+      )}
+    </div>
+  </div>
+
+  {games.map((game) => <GameModal game={game} lang={lang} />)}
+</section>
+
+<style is:global>
+  /* ---------- featured ---------- */
+  .featured {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--mist);
+  }
+  @media (min-width: 900px) {
+    .featured {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+  .featured-text {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .featured-name {
+    font-size: var(--step-3);
+  }
+  .featured-tagline {
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .meta {
+    font-size: var(--step--1);
+  }
+  .featured-media,
+  .row-thumb {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: var(--mist);
+    border-radius: var(--radius-media);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .featured-media img,
+  .row-thumb img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .featured-media:hover img,
+  .row-thumb:hover img {
+    transform: scale(1.03);
+  }
+
+  /* ---------- list ---------- */
+  .game-list {
+    list-style: none;
+  }
+  .game-row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-areas:
+      'thumb main'
+      'thumb meta'
+      'cta cta';
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--mist);
+  }
+  .row-thumb { grid-area: thumb; }
+  .row-main { grid-area: main; }
+  .row-platforms { grid-area: meta; font-size: var(--step--1); }
+  .row-status { grid-area: meta; justify-self: end; }
+  .row-cta { grid-area: cta; }
+  @media (min-width: 900px) {
+    .game-row {
+      grid-template-columns: 11rem minmax(0, 1fr) 9rem 8rem 11rem;
+      grid-template-areas: 'thumb main platforms status cta';
+      gap: 1.5rem;
+    }
+    .row-platforms { grid-area: platforms; }
+    .row-status { grid-area: status; justify-self: start; }
+    .row-cta { justify-self: end; }
+  }
+  .row-name {
+    font-size: var(--step-2);
+  }
+  .row-open {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+    transition: text-decoration-color 0.15s ease;
+  }
+  .row-open:hover {
+    text-decoration-color: currentColor;
+  }
+  .row-tagline {
+    margin-top: 0.35rem;
+  }
+
+  .games-after {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    font-size: var(--step-1);
+    font-weight: 500;
+  }
+  .games-after p {
+    max-width: 36rem;
+  }
+
+  /* ---------- dialog ---------- */
+  .game-dialog {
+    width: min(60rem, calc(100vw - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+    padding: 0;
+    border: 1.5px solid var(--graphite);
+    border-radius: 18px;
+    background: var(--lunar-raised);
+    color: var(--graphite);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .game-dialog::backdrop {
+    background: rgb(32 35 43 / 0.7);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .game-dialog[open] {
+      animation: dialog-in 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  .dialog-inner {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .dialog-title {
+    font-size: var(--step-2);
+  }
+  .dialog-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0 0.9rem 0 0.6rem;
+    border: 1.5px solid var(--graphite);
+    border-radius: 999px;
+    background: none;
+    font-weight: 600;
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  .dialog-close:hover {
+    background: var(--graphite);
+    color: var(--lunar);
+  }
+  .dialog-cover {
+    width: 100%;
+    border-radius: var(--radius-media);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .dialog-body {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 760px) {
+    .dialog-body {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+  .dialog-text {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .dialog-tagline {
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .dialog-meta {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+  .dialog-meta div {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--mist);
+    font-size: var(--step--1);
+  }
+  .dialog-meta dt {
+    color: var(--dust);
+  }
+  .dialog-meta dd {
+    font-weight: 600;
+  }
+  .shots {
+    list-style: none;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 27rem);
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+  .shots li {
+    scroll-snap-align: start;
+  }
+  .shots img {
+    width: 100%;
+    border-radius: 10px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+</style>

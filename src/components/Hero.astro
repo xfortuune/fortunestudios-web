@@ -1,0 +1,109 @@
+---
+import { t, fill, plural } from '../lib/i18n.js';
+import { counts, featuredGame } from '../lib/games.js';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const s = t(lang).hero;
+const { launched, upcoming } = counts();
+const num = (arr, n) => arr[n] ?? String(n);
+const line1 = fill(plural(s.launched, launched), { n: num(s.numbers, launched) });
+const line2 = upcoming > 0 ? fill(plural(s.upcoming, upcoming), { n: num(s.numbersAlt ?? s.numbers, upcoming) }) : '';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <svg class="orbit" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <circle class="orbit-planet" cx="790" cy="370" r="118" />
+    <g transform="rotate(-12 790 370)">
+      <ellipse class="orbit-path" cx="790" cy="370" rx="560" ry="150" pathLength="1" />
+      <circle class="orbit-dot" cx="263.8" cy="421.3" r="11" />
+    </g>
+  </svg>
+
+  <div class="wrap hero-inner">
+    <h1 id="hero-title" class="hero-title">
+      <span class="hero-kicker">{s.kicker}</span>
+      <span class="hero-main display">{line1}{line2 && <> <span class="hero-line2">{line2}</span></>}</span>
+    </h1>
+    <p class="lede hero-lede">{s.lede}</p>
+    <div class="btn-row hero-ctas">
+      <a class="btn btn-primary" href="#games" data-event="play_click" data-game={featuredGame.slug} data-location="hero">{s.ctaPrimary}</a>
+      <a class="btn-text" href="#newsletter" data-event="newsletter_cta" data-location="hero">{s.ctaSecondary}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: min(88svh, 52rem);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(4rem, 10vw, 7rem);
+  }
+  .orbit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .orbit-planet {
+    fill: none;
+    stroke: var(--mist);
+    stroke-width: 1.5;
+  }
+  .orbit-path {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 1.5;
+  }
+  .orbit-dot {
+    fill: var(--orange);
+  }
+  /* The one orchestrated moment: the orbit swings into place on load.
+     Only opacity + transform on the whole SVG, so it runs on the compositor (no repaints). */
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit {
+      transform-origin: 66% 53%;
+      animation: orbit-settle 1.6s cubic-bezier(0.16, 1, 0.3, 1) both 0.1s;
+    }
+  }
+  @keyframes orbit-settle {
+    from { opacity: 0; transform: rotate(-14deg) scale(0.92); }
+    to { opacity: 1; transform: none; }
+  }
+  .hero-inner {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .hero-title {
+    display: grid;
+    gap: 1rem;
+    font-weight: inherit;
+  }
+  .hero-kicker {
+    font-size: var(--step-0);
+    font-weight: 500;
+    color: var(--dust);
+  }
+  .hero-main {
+    font-size: var(--step-4);
+    max-width: 13em;
+  }
+  .hero-lede {
+    max-width: 34rem;
+  }
+  .hero-ctas {
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 720px) {
+    .orbit {
+      opacity: 0.55;
+    }
+    .hero {
+      min-height: auto;
+    }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+---
+<Base lang="en" title="404: lost in orbit | FortuneStudios" description="This page does not exist. Go back to FortuneStudios and play our games." path="/404/" noindex>
+  <main id="main" class="lost">
+    <svg class="lost-orbit" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="600" cy="350" r="120" fill="none" stroke="#c9ced6" stroke-width="1.5" />
+      <ellipse cx="600" cy="350" rx="520" ry="140" fill="none" stroke="#ff4f00" stroke-width="1.5" stroke-dasharray="6 10" transform="rotate(-12 600 350)" />
+      <circle class="lost-dot" cx="1080" cy="120" r="11" fill="#ff4f00" />
+    </svg>
+    <div class="wrap lost-inner">
+      <a class="lost-brand" href="/" aria-label="FortuneStudios home"><Logo size={36} /></a>
+      <h1 class="display lost-code">404</h1>
+      <p class="display lost-title">Lost in orbit.</p>
+      <p class="lede">This page drifted off the map. The games are still where you left them.</p>
+      <p class="lede" lang="es">Esta página se ha salido de órbita. Los juegos siguen donde los dejaste.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/">Back to the launch pad</a>
+        <a class="btn-text" href="/es/" lang="es" hreflang="es">Volver al inicio</a>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .lost {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .lost-orbit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lost-dot {
+      animation: drift 6s ease-in-out infinite alternate;
+    }
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(40px, -24px); }
+  }
+  .lost-inner {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .lost-brand {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .lost-code {
+    font-size: clamp(6rem, 22vw, 14rem);
+    line-height: 0.85;
+  }
+  .lost-title {
+    font-size: var(--step-3);
+  }
+</style>

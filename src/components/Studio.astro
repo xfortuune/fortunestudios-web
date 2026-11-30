@@ -1,0 +1,73 @@
+---
+import site from '../../data/site.json';
+import { t, fill } from '../lib/i18n.js';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const s = t(lang).studio;
+---
+<section class="section studio" id="studio" aria-labelledby="studio-title">
+  <div class="wrap studio-grid">
+    <div class="studio-intro">
+      <h2 id="studio-title" class="display h2">{s.title}</h2>
+      <p class="lede">{fill(s.story, { year: site.foundingYear })}</p>
+      {site.features.aiMention && <p class="muted">{s.ai}</p>}
+    </div>
+    <div class="studio-detail">
+      <h3 class="display h3">{s.missionTitle}</h3>
+      <p class="mission">{s.mission}</p>
+      <h3 class="display h3 values-title">{s.valuesTitle}</h3>
+      <dl class="values">
+        {s.values.map((v) => (
+          <div>
+            <dt>{v.name}</dt>
+            <dd class="muted">{v.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .studio {
+    border-top: 1px solid var(--mist);
+  }
+  .studio-grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+  @media (min-width: 900px) {
+    .studio-grid {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+  .studio-intro {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  .studio-detail {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .mission {
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .values-title {
+    margin-top: 1.5rem;
+  }
+  .values div {
+    padding-block: 1rem;
+    border-top: 1px solid var(--mist);
+  }
+  .values dt {
+    font-weight: 700;
+    font-stretch: var(--wide);
+  }
+  .values dd {
+    margin-top: 0.25rem;
+  }
+</style>

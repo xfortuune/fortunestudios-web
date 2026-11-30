@@ -1,0 +1,176 @@
+---
+/* Press kit + Contact + Footer on the graphite band. */
+import { statSync } from 'node:fs';
+import site from '../../data/site.json';
+import Logo from './Logo.astro';
+import SocialLinks from './SocialLinks.astro';
+import { t, fill, legalPath, homePath } from '../lib/i18n.js';
+
+interface Props { lang: 'en' | 'es'; showSections?: boolean }
+const { lang, showSections = true } = Astro.props;
+const s = t(lang);
+
+let zipSize = '';
+try {
+  const bytes = statSync(new URL(`../../public${site.presskit.zip}`, import.meta.url)).size;
+  zipSize = bytes > 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
+} catch {}
+const discord = site.social.discord;
+const year = new Date().getFullYear();
+---
+<div class="on-dark band">
+  {showSections && (
+    <>
+      <section class="section press" id="press" aria-labelledby="press-title">
+        <div class="wrap band-grid">
+          <div class="band-intro">
+            <h2 id="press-title" class="display h2">{s.press.title}</h2>
+            <p class="lede muted">{s.press.text}</p>
+          </div>
+          <div class="band-actions">
+            <a class="btn btn-primary" href={site.presskit.zip} download data-event="presskit_download" data-location="press">
+              {s.press.download}
+            </a>
+            {zipSize && <p class="muted small">{fill(s.press.downloadNote, { size: zipSize })}</p>}
+            <p class="contact-line">
+              <span class="muted">{s.press.emailLabel}</span>
+              <a href={`mailto:${site.emails.press}`} data-event="press_email" data-location="press">{site.emails.press}</a>
+            </p>
+            <p class="muted small">{s.press.streaming}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap band-grid">
+          <div class="band-intro">
+            <h2 id="contact-title" class="display h2">{s.contact.title}</h2>
+            <p class="lede muted">{s.contact.text}</p>
+          </div>
+          <div class="band-actions">
+            <p class="contact-line">
+              <span class="muted">{s.contact.emailLabel}</span>
+              <a class="big-mail" href={`mailto:${site.emails.contact}`} data-event="contact_email" data-location="contact">{site.emails.contact}</a>
+            </p>
+            {discord && (
+              <a class="btn btn-outline" href={discord} target="_blank" rel="noopener" data-event="discord_click" data-location="contact">{s.contact.discordCta}</a>
+            )}
+            <h3 class="h3-small">{s.contact.socialTitle}</h3>
+            <SocialLinks lang={lang} location="contact" />
+          </div>
+        </div>
+      </section>
+    </>
+  )}
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href={homePath(lang)} aria-label={s.nav.home}>
+        <Logo size={26} />
+        <span>FortuneStudios</span>
+      </a>
+      <nav aria-label={s.footer.legalLabel}>
+        <ul class="footer-links">
+          <li><a href={legalPath(lang, 'notice')}>{s.footer.notice}</a></li>
+          <li><a href={legalPath(lang, 'privacy')}>{s.footer.privacy}</a></li>
+          <li><a href={legalPath(lang, 'cookies')}>{s.footer.cookies}</a></li>
+          {site.analytics.provider === 'ga4' && site.analytics.ga4.measurementId && (
+            <li><button type="button" class="linklike" data-consent-open>{s.footer.cookieSettings}</button></li>
+          )}
+        </ul>
+      </nav>
+      <SocialLinks lang={lang} location="footer" class="footer-social" />
+      <p class="muted small footer-copy">{fill(s.footer.rights, { year })}</p>
+    </div>
+  </footer>
+</div>
+
+<style>
+  .band-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 900px) {
+    .band-grid {
+      grid-template-columns: 7fr 5fr;
+      gap: 5rem;
+    }
+  }
+  .band-intro {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+  .band-actions {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    align-content: start;
+  }
+  .contact {
+    border-top: 1px solid #3a3e49;
+  }
+  .contact-line {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .contact-line a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .big-mail {
+    font-size: var(--step-1);
+    font-stretch: 110%;
+  }
+  .small {
+    font-size: var(--step--1);
+  }
+  .h3-small {
+    margin-top: 1rem;
+    font-size: var(--step-0);
+    font-weight: 700;
+    font-stretch: var(--wide);
+  }
+  .site-footer {
+    border-top: 1px solid #3a3e49;
+    padding-block: 2.5rem;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2.5rem;
+  }
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-weight: 800;
+    font-stretch: var(--wide);
+    text-decoration: none;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  .footer-links a,
+  .linklike {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--step--1);
+  }
+  .linklike {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .footer-copy {
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import site from '../../data/site.json';
+import { t, fill, esc, legalPath } from '../lib/i18n.js';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const s = t(lang).newsletter;
+const n = site.newsletter;
+const connected = n.provider !== 'none' && Boolean(n.action);
+const consentHtml = fill(esc(s.consent), {
+  privacy: `<a href="${legalPath(lang, 'privacy')}">${esc(s.privacyLink)}</a>`,
+});
+---
+<section class="section newsletter" id="newsletter" aria-labelledby="newsletter-title">
+  <div class="wrap nl-grid">
+    <div class="nl-intro">
+      <h2 id="newsletter-title" class="display h2">{s.title}</h2>
+      <p class="lede">{s.text}</p>
+    </div>
+
+    <form
+      class="nl-form"
+      method="post"
+      action={connected ? n.action : '#newsletter'}
+      target={connected ? '_blank' : undefined}
+      novalidate
+      data-newsletter
+      data-connected={connected ? 'true' : 'false'}
+      data-provider={n.provider}
+      data-msg-sending={s.sending}
+      data-msg-success={s.success}
+      data-msg-error={fill(s.error, { email: site.emails.contact })}
+      data-msg-invalid={s.invalid}
+      data-msg-consent={s.consentMissing}
+      data-msg-not-connected={fill(s.notConnected, { email: site.emails.contact })}
+    >
+      <label class="nl-label" for={`nl-email-${lang}`}>{s.label}</label>
+      <div class="nl-row">
+        <input
+          class="nl-input"
+          id={`nl-email-${lang}`}
+          name={n.emailField}
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          placeholder={s.placeholder}
+          required
+          aria-describedby={`nl-status-${lang}`}
+        />
+        <button class="btn btn-primary" type="submit">{s.submit}</button>
+      </div>
+      {Object.entries(n.hiddenFields).map(([k, v]) => <input type="hidden" name={k} value={String(v)} />)}
+      <div class="nl-hp" aria-hidden="true">
+        <label>Leave empty <input type="text" name="b_hp" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <label class="nl-consent">
+        <input type="checkbox" name="consent" value="yes" required />
+        <span set:html={consentHtml} />
+      </label>
+      <p class="nl-status" id={`nl-status-${lang}`} role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .newsletter {
+    border-top: 1px solid var(--mist);
+  }
+  .nl-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: end;
+  }
+  @media (min-width: 900px) {
+    .nl-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+  }
+  .nl-intro {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .nl-form {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .nl-label {
+    font-weight: 600;
+  }
+  .nl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .nl-input {
+    flex: 1 1 16rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.1rem;
+    border: 1.5px solid var(--graphite);
+    border-radius: 999px;
+    background: var(--lunar-raised);
+  }
+  .nl-input::placeholder {
+    color: #6b707c;
+  }
+  .nl-input[aria-invalid='true'] {
+    border-color: #b3261e;
+    border-width: 2px;
+  }
+  .nl-hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .nl-consent {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: var(--step--1);
+    color: var(--dust);
+  }
+  .nl-consent input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    accent-color: var(--graphite);
+    flex: none;
+  }
+  .nl-status {
+    min-height: 1.6em;
+    font-weight: 600;
+  }
+  .nl-status[data-tone='error'] {
+    color: #b3261e;
+  }
+</style>

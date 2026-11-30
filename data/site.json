@@ -1,0 +1,68 @@
+{
+  "_comment": "Global site settings. Every value marked TODO must be replaced before going live. See README.md.",
+  "name": "FortuneStudios",
+  "url": "https://fortunestudios.com",
+  "_url_todo": "TODO: confirm the final domain (no trailing slash).",
+  "foundingYear": 2024,
+  "_foundingYear_todo": "TODO: confirm founding year.",
+  "country": "ES",
+  "emails": {
+    "contact": "hello@fortunestudios.com",
+    "press": "press@fortunestudios.com",
+    "_todo": "TODO: create these mailboxes or replace them with real addresses."
+  },
+  "social": {
+    "_comment": "Leave a value empty (\"\") to hide that network everywhere (header, footer, schema sameAs).",
+    "discord": "https://discord.gg/TODO",
+    "x": "https://x.com/TODO",
+    "tiktok": "https://www.tiktok.com/@TODO",
+    "youtube": "https://www.youtube.com/@TODO",
+    "itch": "https://TODO.itch.io",
+    "instagram": "https://www.instagram.com/TODO"
+  },
+  "analytics": {
+    "_comment": "provider: \"umami\" | \"plausible\" | \"ga4\" | \"none\". Umami and Plausible are cookieless (no banner needed). GA4 shows a consent banner and loads only after the visitor accepts.",
+    "provider": "umami",
+    "umami": {
+      "websiteId": "",
+      "src": "https://cloud.umami.is/script.js"
+    },
+    "plausible": {
+      "domain": "",
+      "src": "https://plausible.io/js/script.tagged-events.js"
+    },
+    "ga4": {
+      "measurementId": ""
+    },
+    "_todo": "TODO: paste your Umami websiteId (or switch provider). With an empty ID no analytics script is loaded."
+  },
+  "newsletter": {
+    "_comment": "provider: \"brevo\" | \"mailchimp\" | \"convertkit\" | \"none\". action = the form POST URL your provider gives you in its embedded-form code. emailField = the name of the email input in that code.",
+    "provider": "brevo",
+    "action": "",
+    "emailField": "EMAIL",
+    "hiddenFields": {},
+    "_todo": "TODO: paste the form action URL from Brevo (Contacts > Forms > Share > HTML code). Defaults per provider: brevo EMAIL, mailchimp EMAIL, convertkit email_address."
+  },
+  "features": {
+    "socialProof": false,
+    "aiMention": false,
+    "_todo": "TODO: set socialProof to true once data/i18n socialProof has real reviews/stats. Set aiMention to true only if you want the About section to mention AI-assisted development."
+  },
+  "presskit": {
+    "zip": "/presskit/fortunestudios-presskit.zip"
+  },
+  "utm": {
+    "_comment": "Added to outbound store links (itch.io, Steam, Google Play...) unless the visitor arrived with their own utm_* params, which are forwarded instead.",
+    "utm_source": "fortunestudios.com",
+    "utm_medium": "website",
+    "utm_campaign": "landing"
+  },
+  "legal": {
+    "owner": "TODO Nombre y apellidos o razón social",
+    "taxId": "TODO NIF/CIF",
+    "address": "TODO Dirección postal completa, España",
+    "registry": "",
+    "_todo": "TODO: required by Spanish law (LSSI-CE art. 10). registry only if you are a company registered in the Registro Mercantil."
+  }
+}

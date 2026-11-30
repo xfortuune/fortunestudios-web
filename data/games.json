@@ -1,0 +1,117 @@
+{
+  "_comment": "One object per game. Order = display order. Exactly one game should have featured: true. Images live in src/assets/games/<slug>/ (cover.png + shot-1.png, shot-2.png...). See README.md > Add a new game.",
+  "games": [
+    {
+      "slug": "poker-tycoon",
+      "name": "Poker Tycoon",
+      "featured": true,
+      "status": "available",
+      "cta": "play",
+      "genre": { "en": "Management / Strategy", "es": "Gestión / Estrategia" },
+      "schemaGenre": ["Simulation", "Strategy"],
+      "platforms": ["Web", "Android"],
+      "tagline": {
+        "en": "Build a poker empire from a single table.",
+        "es": "Levanta un imperio del póker desde una sola mesa."
+      },
+      "description": {
+        "en": "Start with one dusty table and grow it into the most famous card room in the city. Hire dealers, host tournaments and decide where every chip goes. A management game about poker, with no real money involved.",
+        "es": "Empieza con una mesa polvorienta y conviértela en la sala de cartas más famosa de la ciudad. Contrata crupieres, organiza torneos y decide adónde va cada ficha. Un juego de gestión sobre póker, sin dinero real."
+      },
+      "links": [
+        { "store": "web", "url": "https://TODO.itch.io/poker-tycoon" },
+        { "store": "googleplay", "url": "https://play.google.com/store/apps/details?id=TODO" }
+      ],
+      "price": 0,
+      "releaseDate": "2025-09-01",
+      "trailerYoutubeId": "",
+      "cover": "poker-tycoon/cover.png",
+      "screenshots": ["poker-tycoon/shot-1.png", "poker-tycoon/shot-2.png", "poker-tycoon/shot-3.png"],
+      "inSchema": true,
+      "_todo": "TODO: real tagline/description, links, release date, YouTube trailer ID, real cover and screenshots."
+    },
+    {
+      "slug": "oido-cocina",
+      "name": "Oído Cocina",
+      "featured": false,
+      "status": "available",
+      "cta": "play",
+      "genre": { "en": "Arcade / Cooking", "es": "Arcade / Cocina" },
+      "schemaGenre": ["Arcade", "Casual"],
+      "platforms": ["Web"],
+      "tagline": {
+        "en": "Orders in, plates out. Keep the kitchen running.",
+        "es": "Entran comandas, salen platos. Que no pare la cocina."
+      },
+      "description": {
+        "en": "A fast cooking game set in a busy Spanish restaurant kitchen. Read the tickets, prep the ingredients and send every plate before the customer runs out of patience. Short rounds, rising chaos.",
+        "es": "Un juego de cocina frenético en la cocina de un restaurante español a tope. Lee las comandas, prepara los ingredientes y saca cada plato antes de que el cliente pierda la paciencia. Rondas cortas, caos creciente."
+      },
+      "links": [
+        { "store": "web", "url": "https://TODO.itch.io/oido-cocina" }
+      ],
+      "price": 0,
+      "releaseDate": "2025-03-01",
+      "trailerYoutubeId": "",
+      "cover": "oido-cocina/cover.png",
+      "screenshots": ["oido-cocina/shot-1.png", "oido-cocina/shot-2.png", "oido-cocina/shot-3.png"],
+      "inSchema": true,
+      "_todo": "TODO: real tagline/description, link, release date, trailer, images."
+    },
+    {
+      "slug": "nordic-defense",
+      "name": "Nordic Defense",
+      "featured": false,
+      "status": "beta",
+      "cta": "play",
+      "genre": { "en": "Tower defense", "es": "Tower defense" },
+      "schemaGenre": ["Strategy", "Tower defense"],
+      "platforms": ["Web", "PC"],
+      "tagline": {
+        "en": "Hold the fjord against raids that learn.",
+        "es": "Defiende el fiordo de asaltos que aprenden."
+      },
+      "description": {
+        "en": "A tower defense game set in a frozen Nordic land. Build along the fjord, upgrade between waves and survive raids that get smarter every night. Now in open beta: your feedback shapes the full release.",
+        "es": "Un tower defense en una tierra nórdica helada. Construye a lo largo del fiordo, mejora entre oleadas y sobrevive a asaltos que se vuelven más listos cada noche. En beta abierta: tus comentarios dan forma a la versión final."
+      },
+      "links": [
+        { "store": "itch", "url": "https://TODO.itch.io/nordic-defense" }
+      ],
+      "price": 0,
+      "releaseDate": "2026-10-01",
+      "trailerYoutubeId": "",
+      "cover": "nordic-defense/cover.png",
+      "screenshots": ["nordic-defense/shot-1.png", "nordic-defense/shot-2.png", "nordic-defense/shot-3.png"],
+      "inSchema": true,
+      "_todo": "TODO: real tagline/description, link (Steam page?), release date, trailer, images."
+    },
+    {
+      "slug": "next-game",
+      "name": "Untitled game",
+      "nameI18n": { "en": "Untitled game", "es": "Juego sin título" },
+      "featured": false,
+      "status": "coming-soon",
+      "cta": "notify",
+      "genre": { "en": "To be announced", "es": "Por anunciar" },
+      "schemaGenre": [],
+      "platforms": [],
+      "tagline": {
+        "en": "Our next launch. Sign up to hear about it first.",
+        "es": "Nuestro próximo lanzamiento. Apúntate para enterarte antes que nadie."
+      },
+      "description": {
+        "en": "We are working on our fourth game. Newsletter subscribers get early access before anyone else.",
+        "es": "Estamos trabajando en nuestro cuarto juego. Quienes estén en la newsletter tendrán acceso anticipado antes que nadie."
+      },
+      "links": [],
+      "price": null,
+      "releaseDate": "",
+      "trailerYoutubeId": "",
+      "cover": "next-game/cover.png",
+      "screenshots": [],
+      "inSchema": false,
+      "_todo": "TODO: name, description and art for the 4th game, or delete this entry if you only have 3 games."
+    }
+  ]
+}

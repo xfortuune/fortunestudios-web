@@ -1,0 +1,11 @@
+---
+import LegalPage from '../../../components/LegalPage.astro';
+import { t } from '../../../lib/i18n.js';
+
+export function getStaticPaths() {
+  const pages = t('es').legal.pages;
+  return Object.entries(pages).map(([key, p]) => ({ params: { page: p.slug }, props: { key } }));
+}
+const { key } = Astro.props;
+---
+<LegalPage lang="es" page={key} />

@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import site from '../../data/site.json';
+import { t, absUrl, legalPath } from '../lib/i18n.js';
+
+interface Props {
+  lang: 'en' | 'es';
+  title: string;
+  description: string;
+  /** Site-relative path of this page, e.g. "/" or "/es/legal/privacidad/". */
+  path: string;
+  /** Equivalent page in each language, e.g. { en: "/", es: "/es/" }. */
+  alternates?: Record<string, string>;
+  noindex?: boolean;
+  jsonLd?: object[];
+  ogType?: string;
+}
+
+const { lang, title, description, path, alternates = {}, noindex = false, jsonLd = [], ogType = 'website' } = Astro.props;
+const s = t(lang);
+const canonical = absUrl(path);
+const ogImage = absUrl(`/og/og-${lang}.png`);
+const altLocale = lang === 'en' ? t('es').locale : t('en').locale;
+
+const a = site.analytics;
+const umamiOn = a.provider === 'umami' && a.umami.websiteId;
+const plausibleOn = a.provider === 'plausible' && a.plausible.domain;
+const ga4On = a.provider === 'ga4' && a.ga4.measurementId;
+---
+<!doctype html>
+<html lang={lang} data-analytics={umamiOn ? 'umami' : plausibleOn ? 'plausible' : ga4On ? 'ga4' : 'none'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <link rel="canonical" href={canonical} />
+    {Object.entries(alternates).map(([l, p]) => <link rel="alternate" hreflang={l} href={absUrl(p)} />)}
+    {alternates.en && <link rel="alternate" hreflang="x-default" href={absUrl(alternates.en)} />}
+
+    <link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta name="theme-color" content="#edeff2" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={s.locale} />
+    <meta property="og:locale:alternate" content={altLocale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={s.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={s.meta.ogAlt} />
+    {site.social.x && <meta name="twitter:site" content={'@' + site.social.x.replace(/\/$/, '').split('/').pop()} />}
+
+    {jsonLd.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(jsonLd.length === 1 ? jsonLd[0] : { '@context': 'https://schema.org', '@graph': jsonLd })} />}
+
+    {umamiOn && <script is:inline defer src={a.umami.src} data-website-id={a.umami.websiteId} data-auto-track="true"></script>}
+    {plausibleOn && <script is:inline defer src={a.plausible.src} data-domain={a.plausible.domain}></script>}
+    {ga4On && <meta name="ga4-id" content={a.ga4.measurementId} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{s.skip}</a>
+    <slot />
+    {ga4On && (
+      <div class="consent" id="consent" role="region" aria-labelledby="consent-title" hidden>
+        <p id="consent-title" class="consent-title">{s.consent.title}</p>
+        <p>{s.consent.text} <a href={legalPath(lang, 'cookies')}>{s.consent.more}</a></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-outline" data-consent="reject">{s.consent.reject}</button>
+          <button type="button" class="btn btn-outline" data-consent="accept">{s.consent.accept}</button>
+        </div>
+      </div>
+    )}
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .consent {
+    position: fixed;
+    inset: auto 1rem 1rem 1rem;
+    z-index: 60;
+    max-width: 30rem;
+    padding: 1.25rem;
+    background: var(--lunar-raised);
+    border: 1.5px solid var(--graphite);
+    border-radius: var(--radius-media);
+    display: grid;
+    gap: 0.75rem;
+  }
+  .consent-title {
+    font-weight: 700;
+    font-stretch: var(--wide);
+  }
+</style>

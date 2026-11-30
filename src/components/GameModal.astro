@@ -1,0 +1,101 @@
+---
+import { Picture } from 'astro:assets';
+import LiteYouTube from './LiteYouTube.astro';
+import { t, fill } from '../lib/i18n.js';
+import { gameImage, gameName, withUtm } from '../lib/games.js';
+
+interface Props { game: any; lang: 'en' | 'es' }
+const { game, lang } = Astro.props;
+const s = t(lang);
+const g = s.games;
+const name = gameName(game, lang);
+const dateFmt = new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-GB', { year: 'numeric', month: 'long' });
+const release = game.releaseDate ? dateFmt.format(new Date(game.releaseDate)) : g.releaseTba;
+const id = `game-${game.slug}`;
+---
+<dialog class="game-dialog" id={id} aria-label={name}>
+  <template data-dialog-content>
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <h3 class="display h3 dialog-title" id={`${id}-title`}>{name}</h3>
+      <button type="button" class="dialog-close" data-dialog-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        <span>{g.close}</span>
+      </button>
+    </div>
+
+    {game.trailerYoutubeId
+      ? <LiteYouTube id={game.trailerYoutubeId} title={fill(g.trailer, { name })} note={g.trailerNote} />
+      : <Picture
+          src={gameImage(game.cover)}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 960px) 900px, 92vw"
+          alt={fill(g.coverAlt, { name, tagline: game.tagline[lang] })}
+          loading="lazy"
+          decoding="async"
+          class="dialog-cover"
+        />}
+
+    <div class="dialog-body">
+      <div class="dialog-text">
+        <p class="dialog-tagline">{game.tagline[lang]}</p>
+        <p class="muted">{game.description[lang]}</p>
+      </div>
+      <dl class="dialog-meta">
+        <div><dt>{g.genre}</dt><dd>{game.genre[lang]}</dd></div>
+        {game.platforms.length > 0 && <div><dt>{g.platforms}</dt><dd>{game.platforms.join(', ')}</dd></div>}
+        <div><dt>{g.release}</dt><dd>{release}</dd></div>
+        <div><dt>{g.statusLabel}</dt><dd><span class={`status status-${game.status}`}>{g.status[game.status]}</span></dd></div>
+      </dl>
+    </div>
+
+    {game.screenshots.length > 0 && (
+      <section class="dialog-shots" aria-label={`${g.screenshots}: ${name}`}>
+        <ul class="shots">
+          {game.screenshots.map((shot, i) => (
+            <li>
+              <Picture
+                src={gameImage(shot)}
+                formats={['avif']}
+          fallbackFormat="webp"
+                widths={[480, 960]}
+                sizes="(min-width: 960px) 440px, 80vw"
+                alt={fill(g.screenshotAlt, { name, n: i + 1 })}
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <div class="dialog-links">
+      {game.links.length > 0 ? (
+        <>
+          <p class="sr-only">{g.getIt}</p>
+          <div class="btn-row">
+            {game.links.map((l, i) => (
+              <a
+                class:list={['btn', i === 0 ? 'btn-primary' : 'btn-outline']}
+                href={withUtm(l.url, game.slug)}
+                target="_blank"
+                rel="noopener"
+                data-utm
+                data-event={l.store === 'web' ? 'play_click' : 'store_click'}
+                data-game={game.slug}
+                data-store={l.store}
+                data-location="modal"
+              >{s.stores[l.store]}<span class="sr-only"> ({lang === 'es' ? 'abre en una pestaña nueva' : 'opens in a new tab'})</span></a>
+            ))}
+          </div>
+        </>
+      ) : (
+        <a class="btn btn-primary" href="#newsletter" data-dialog-close data-event="newsletter_cta" data-game={game.slug} data-location="modal">{g.cta.notify}</a>
+      )}
+    </div>
+  </div>
+  </template>
+</dialog>

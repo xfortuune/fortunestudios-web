@@ -1,0 +1,164 @@
+{
+  "locale": "es_ES",
+  "langName": "Español",
+  "meta": {
+    "title": "FortuneStudios | Estudio de videojuegos indie y juegos gratis",
+    "description": "FortuneStudios es un estudio de videojuegos indie con juegos gratis para navegador y móvil: {games}. Juega ya o recibe avisos de lanzamiento.",
+    "ogAlt": "FortuneStudios, estudio de videojuegos indie. Juegos gratis para navegador y móvil."
+  },
+  "skip": "Saltar al contenido",
+  "nav": {
+    "label": "Principal",
+    "games": "Juegos",
+    "studio": "Estudio",
+    "press": "Prensa",
+    "faq": "FAQ",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "play": "Jugar",
+    "switchLang": "English",
+    "switchLangLabel": "View this page in English",
+    "home": "Inicio de FortuneStudios"
+  },
+  "hero": {
+    "kicker": "FortuneStudios, estudio de videojuegos indie",
+    "numbers": ["Ningún", "Un", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve", "Diez"],
+    "numbersAlt": ["Ninguno", "Uno", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve", "Diez"],
+    "launched": { "one": "{n} juego lanzado.", "other": "{n} juegos lanzados." },
+    "upcoming": { "one": "{n} a punto de despegar.", "other": "{n} a punto de despegar." },
+    "lede": "Gratis para jugar en el navegador, en PC y en el móvil. Hechos por un estudio independiente y pequeño que publica a menudo y escucha a quien juega.",
+    "ctaPrimary": "Juega a nuestros juegos",
+    "ctaSecondary": "Recibe avisos de lanzamiento"
+  },
+  "games": {
+    "title": "Nuestros juegos",
+    "intro": "Todos se pueden probar gratis. Abre uno en el navegador y estarás jugando en segundos.",
+    "status": { "available": "Disponible", "beta": "Beta abierta", "coming-soon": "Próximamente" },
+    "cta": { "play": "Jugar ahora", "wishlist": "Añadir a deseados", "notify": "Avisadme" },
+    "details": "Detalles",
+    "detailsLabel": "Detalles de {name}",
+    "platforms": "Plataformas",
+    "genre": "Género",
+    "release": "Lanzamiento",
+    "statusLabel": "Estado",
+    "releaseTba": "Por anunciar",
+    "free": "Gratis",
+    "close": "Cerrar",
+    "screenshots": "Capturas",
+    "screenshotAlt": "Captura de juego {n} de {name}",
+    "coverAlt": "Portada de {name}: {tagline}",
+    "trailer": "Ver el tráiler de {name}",
+    "trailerNote": "Se reproduce desde YouTube (youtube-nocookie.com).",
+    "getIt": "Consigue el juego",
+    "after": "¿No sabes por dónde empezar? {name} es gratis y funciona en el navegador.",
+    "afterCta": "Jugar a {name}"
+  },
+  "stores": {
+    "web": "Jugar en el navegador",
+    "itch": "itch.io",
+    "steam": "Steam",
+    "googleplay": "Google Play",
+    "appstore": "App Store"
+  },
+  "studio": {
+    "title": "Sobre el estudio",
+    "story": "FortuneStudios es un estudio independiente y pequeño de España. Empezamos en {year} con un objetivo sencillo: hacer juegos que abres en una pestaña del navegador, entiendes en diez segundos y a los que vuelves una y otra vez.",
+    "missionTitle": "Nuestra misión",
+    "mission": "Hacer juegos cortos y rejugables que respeten tu tiempo, tu dispositivo y tu bolsillo.",
+    "valuesTitle": "Lo que nos importa",
+    "values": [
+      { "name": "Primero, jugar", "text": "Cada idea se convierte en un prototipo jugable antes de pulirla." },
+      { "name": "Justos con quien juega", "text": "Sin pagar para ganar, sin trucos oscuros, sin cobros sorpresa." },
+      { "name": "Desarrollo abierto", "text": "Compartimos avances, hacemos betas abiertas y leemos cada mensaje en Discord." }
+    ],
+    "ai": "Usamos herramientas de IA en partes de nuestro desarrollo. Cada decisión de diseño y cada recurso final lo hace y revisa nuestro equipo."
+  },
+  "socialProof": {
+    "title": "Lo que dicen quienes juegan",
+    "stats": [
+      { "value": "TODO 10.000+", "label": "jugadores" },
+      { "value": "TODO 4,6/5", "label": "valoración media en itch.io" }
+    ],
+    "quotes": [
+      { "text": "TODO: pega aquí una reseña real.", "author": "TODO Nombre", "source": "itch.io" }
+    ],
+    "awards": [
+      { "name": "TODO Premio o selección en festival", "year": "2026" }
+    ]
+  },
+  "newsletter": {
+    "title": "Recibe avisos de lanzamiento",
+    "text": "Apúntate y prueba nuestro próximo juego antes de que sea público, además de un email breve cuando lancemos algo nuevo. Más o menos un email al mes.",
+    "label": "Correo electrónico",
+    "placeholder": "tu@ejemplo.com",
+    "consent": "Acepto recibir emails de FortuneStudios. Puedo darme de baja cuando quiera. Lee la {privacy}.",
+    "privacyLink": "política de privacidad",
+    "submit": "Recibir avisos",
+    "sending": "Apuntándote…",
+    "success": "Ya estás en la lista. Revisa tu bandeja de entrada para confirmar tu email.",
+    "error": "No hemos podido apuntarte. Revisa tu conexión y vuelve a intentarlo, o escríbenos a {email}.",
+    "invalid": "Escribe un email válido, como tu@ejemplo.com.",
+    "consentMissing": "Marca la casilla para aceptar recibir emails.",
+    "notConnected": "Las altas se abren pronto. Escribe a {email} y te añadimos a mano."
+  },
+  "press": {
+    "title": "Press kit",
+    "text": "Streamers, creadores y periodistas: descargad logos, capturas y una ficha técnica de cada juego. ¿Necesitáis una clave o una entrevista? Escribid al email de prensa y respondemos en dos días laborables.",
+    "download": "Descargar press kit",
+    "downloadNote": "ZIP, {size}",
+    "emailLabel": "Email de prensa",
+    "streaming": "Podéis hacer directos y monetizar vídeos de todos nuestros juegos. No hace falta pedir permiso."
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      { "q": "¿Vuestros juegos son gratis?", "a": "Sí. Todos nuestros juegos actuales son gratis. Si algún día publicamos uno de pago, el precio estará claro en su tienda antes de que descargues nada." },
+      { "q": "¿En qué plataformas puedo jugar?", "a": "La mayoría funciona en cualquier navegador moderno, en ordenador o móvil. Algunos también están en PC y Android. Cada juego de la lista indica sus plataformas." },
+      { "q": "¿Cómo informo de un error o contacto con vosotros?", "a": "Escribe a {contact} o publica en el canal de errores de nuestro Discord. Indica el juego, tu dispositivo y qué pasó." },
+      { "q": "¿Puedo hacer directos o vídeos de vuestros juegos?", "a": "Sí, y puedes monetizarlos. Para claves, versiones anticipadas o entrevistas, escribe a {press}." },
+      { "q": "¿Aceptáis colaboraciones?", "a": "Nos gusta trabajar con artistas, músicos, traductores, editoras y otros estudios. Cuéntanos tu idea en {contact}." },
+      { "q": "¿Me rastreáis o usáis cookies?", "a": "Nuestra web usa analítica respetuosa con la privacidad y sin cookies. Solo guardamos tu email si te apuntas a los avisos de lanzamiento, y puedes darte de baja cuando quieras." }
+    ]
+  },
+  "contact": {
+    "title": "Contacto",
+    "text": "Dudas, comentarios o negocios: lo leemos todo.",
+    "emailLabel": "Email general",
+    "socialTitle": "Sigue a FortuneStudios",
+    "social": {
+      "discord": "Discord",
+      "x": "X (Twitter)",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "itch": "itch.io",
+      "instagram": "Instagram"
+    },
+    "socialAria": "FortuneStudios en {network}",
+    "discordCta": "Únete a nuestro Discord"
+  },
+  "footer": {
+    "legalLabel": "Legal",
+    "notice": "Aviso legal",
+    "privacy": "Política de privacidad",
+    "cookies": "Política de cookies",
+    "cookieSettings": "Configurar cookies",
+    "rights": "© {year} FortuneStudios. Todos los derechos reservados.",
+    "back": "Volver arriba"
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "Nos gustaría usar cookies de Google Analytics para entender cómo se usa esta web. Solo se instalan si aceptas.",
+    "accept": "Aceptar analítica",
+    "reject": "Rechazar",
+    "more": "Política de cookies"
+  },
+  "legal": {
+    "back": "Volver a FortuneStudios",
+    "updated": "Última actualización: {date}",
+    "pages": {
+      "notice": { "slug": "aviso-legal", "title": "Aviso legal", "description": "Aviso legal e información del titular de la web de FortuneStudios." },
+      "privacy": { "slug": "privacidad", "title": "Política de privacidad", "description": "Cómo trata FortuneStudios los datos personales, conforme al RGPD." },
+      "cookies": { "slug": "cookies", "title": "Política de cookies", "description": "Qué cookies y tecnologías similares usa la web de FortuneStudios." }
+    }
+  }
+}

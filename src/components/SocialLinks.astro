@@ -1,0 +1,38 @@
+---
+import site from '../../data/site.json';
+import { t, fill } from '../lib/i18n.js';
+
+interface Props { lang: 'en' | 'es'; location: string; class?: string }
+const { lang, location, class: cls } = Astro.props;
+const s = t(lang).contact;
+const networks = Object.entries(site.social).filter(([k, v]) => !k.startsWith('_') && v);
+---
+<ul class:list={['social', cls]}>
+  {networks.map(([key, url]) => (
+    <li>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener me"
+        data-event={key === 'discord' ? 'discord_click' : 'social_click'}
+        data-network={key}
+        data-location={location}
+      >{s.social[key]}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .social {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+</style>

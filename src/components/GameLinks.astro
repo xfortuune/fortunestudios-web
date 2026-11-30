@@ -1,0 +1,41 @@
+---
+/* Primary call to action for a game (Play / Wishlist / Get notified). */
+import { t, fill } from '../lib/i18n.js';
+import { primaryLink, withUtm, gameName } from '../lib/games.js';
+
+interface Props { game: any; lang: 'en' | 'es'; location: string; size?: 'normal' | 'small' }
+const { game, lang, location, size = 'normal' } = Astro.props;
+const s = t(lang);
+const link = primaryLink(game);
+const name = gameName(game, lang);
+const label = s.games.cta[game.cta] ?? s.games.cta.play;
+const isNotify = game.cta === 'notify' || !link;
+const event = isNotify ? 'newsletter_cta' : game.cta === 'wishlist' || link.store !== 'web' ? 'store_click' : 'play_click';
+---
+{isNotify ? (
+  <a class:list={['btn', 'btn-outline', size === 'small' && 'btn-small']} href="#newsletter" data-event={event} data-game={game.slug} data-location={location}>
+    {label}<span class="sr-only">: {name}</span>
+  </a>
+) : (
+  <a
+    class:list={['btn', 'btn-primary', size === 'small' && 'btn-small']}
+    href={withUtm(link.url, game.slug)}
+    target="_blank"
+    rel="noopener"
+    data-utm
+    data-event={event}
+    data-game={game.slug}
+    data-store={link.store}
+    data-location={location}
+  >
+    {label}<span class="sr-only">: {name} ({s.stores[link.store]}, {lang === 'es' ? 'abre en una pestaña nueva' : 'opens in a new tab'})</span>
+  </a>
+)}
+
+<style>
+  .btn-small {
+    min-height: 2.75rem;
+    padding: 0.55rem 1.1rem;
+    font-size: var(--step--1);
+  }
+</style>

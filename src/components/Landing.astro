@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Games from './Games.astro';
+import Studio from './Studio.astro';
+import SocialProof from './SocialProof.astro';
+import Newsletter from './Newsletter.astro';
+import Faq from './Faq.astro';
+import DarkBand from './DarkBand.astro';
+import { t, fill, homePath } from '../lib/i18n.js';
+import { games } from '../lib/games.js';
+import { landingJsonLd } from '../lib/schema.js';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const s = t(lang);
+const names = games.filter((g) => g.inSchema).map((g) => g.name);
+const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} ${lang === 'es' ? 'y' : 'and'} ${names.at(-1)}` : names.join('');
+const description = fill(s.meta.description, { games: list });
+const other = lang === 'en' ? 'es' : 'en';
+const jsonLd = await landingJsonLd(lang);
+---
+<Base
+  lang={lang}
+  title={s.meta.title}
+  description={description}
+  path={homePath(lang)}
+  alternates={{ en: homePath('en'), es: homePath('es') }}
+  jsonLd={jsonLd}
+>
+  <Header lang={lang} switchPath={homePath(other)} onHome />
+  <main id="main" tabindex="-1">
+    <Hero lang={lang} />
+    <Games lang={lang} />
+    <Studio lang={lang} />
+    <SocialProof lang={lang} />
+    <Newsletter lang={lang} />
+    <Faq lang={lang} />
+  </main>
+  <DarkBand lang={lang} />
+</Base>
