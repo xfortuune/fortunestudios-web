@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Hero from './Hero.astro';
 import Games from './Games.astro';
+import Ticker from './Ticker.astro';
 import Studio from './Studio.astro';
 import SocialProof from './SocialProof.astro';
 import Newsletter from './Newsletter.astro';
@@ -33,6 +34,7 @@ const jsonLd = await landingJsonLd(lang);
   <main id="main" tabindex="-1">
     <Hero lang={lang} />
     <Games lang={lang} />
+    <Ticker lang={lang} />
     <Studio lang={lang} />
     <SocialProof lang={lang} />
     <Newsletter lang={lang} />

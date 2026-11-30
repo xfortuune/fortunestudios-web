@@ -259,5 +259,12 @@
         "description": "Qué cookies y tecnologías similares usa la web de FortuneStudios."
       }
     }
-  }
+  },
+  "ticker": [
+    "Gratis",
+    "Sin descargas",
+    "En tu navegador",
+    "Hecho indie",
+    "Juega con amigos"
+  ]
 }

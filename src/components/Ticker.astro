@@ -1,0 +1,77 @@
+---
+/* Departure-board style band: game names (row 1) and short promises (row 2) that slide in
+   opposite directions as the band crosses the screen. Purely decorative (aria-hidden):
+   the same information is in the games list. Motion lives in styles/motion.css. */
+import { t } from '../lib/i18n.js';
+import { games, gameName } from '../lib/games.js';
+
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const names = games.map((g) => gameName(g, lang));
+const phrases = t(lang).ticker;
+const repeat = (arr, n) => Array.from({ length: n }, () => arr).flat();
+---
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-row ticker-names">
+    {repeat(names, 3).map((n, i) => (
+      <span class:list={['ticker-item', i % 2 ? 'is-outline' : 'is-solid']}>{n}</span>
+    ))}
+  </div>
+  <div class="ticker-row ticker-phrases">
+    {repeat(phrases, 3).map((p) => <span class="ticker-item">{p}</span>)}
+  </div>
+</div>
+
+<style>
+  .ticker {
+    overflow: hidden;
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--mist);
+    display: grid;
+    gap: 0.75rem;
+    user-select: none;
+  }
+  .ticker-row {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+  }
+  .ticker-item::after {
+    content: '';
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    margin-inline: 0.6em;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .ticker-names {
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .is-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--graphite);
+  }
+  .ticker-phrases {
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    font-weight: 600;
+    font-stretch: 112%;
+    color: var(--dust);
+    margin-left: -20vw;
+  }
+  .ticker-phrases .ticker-item::after {
+    width: 0.4em;
+    height: 0.4em;
+    background: none;
+    border: 1.5px solid var(--dust);
+  }
+</style>

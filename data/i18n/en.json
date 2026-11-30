@@ -246,5 +246,12 @@
         "description": "Which cookies and similar technologies the FortuneStudios website uses."
       }
     }
-  }
+  },
+  "ticker": [
+    "Free to play",
+    "No download",
+    "Runs in your browser",
+    "Indie made",
+    "Play with friends"
+  ]
 }
