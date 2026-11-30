@@ -46,6 +46,7 @@ const id = `game-${game.slug}`;
       <dl class="dialog-meta">
         <div><dt>{g.genre}</dt><dd>{game.genre[lang]}</dd></div>
         {game.platforms.length > 0 && <div><dt>{g.platforms}</dt><dd>{game.platforms.join(', ')}</dd></div>}
+        {game.languages?.length > 0 && <div><dt>{g.language}</dt><dd>{game.languages.map((l) => g.langNames[l] ?? l).join(', ')}</dd></div>}
         <div><dt>{g.release}</dt><dd>{release}</dd></div>
         <div><dt>{g.statusLabel}</dt><dd><span class={`status status-${game.status}`}>{g.status[game.status]}</span></dd></div>
       </dl>

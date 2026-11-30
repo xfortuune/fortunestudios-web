@@ -128,8 +128,8 @@ for (const game of games) {
     await out(`src/assets/games/${shot}`, await render(gameArt(game, i + 1, `Screenshot ${i + 1}`), 1600, 900));
   }
 }
-await out('public/og/og-en.png', await render(og(['Three games launched.', 'One on the pad.'], 'Indie game studio. Free browser and mobile games.'), 1200, 630));
-await out('public/og/og-es.png', await render(og(['Tres juegos lanzados.', 'Uno a punto de despegar.'], 'Estudio de videojuegos indie. Juegos gratis.'), 1200, 630));
+await out('public/og/og-en.png', await render(og(['Three free games,', 'ready to play.'], 'Indie game studio. Play in your browser.'), 1200, 630));
+await out('public/og/og-es.png', await render(og(['Tres juegos gratis,', 'listos para jugar.'], 'Estudio de videojuegos indie. Juega en el navegador.'), 1200, 630));
 
 await out('public/favicon.svg', Buffer.from(mark().trim()));
 await out('public/favicon.ico', await ico([16, 32, 48]));

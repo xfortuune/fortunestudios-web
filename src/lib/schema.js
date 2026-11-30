@@ -55,7 +55,7 @@ export async function landingJsonLd(lang) {
       gamePlatform: game.platforms,
       applicationCategory: 'Game',
       operatingSystem: game.platforms.join(', '),
-      inLanguage: ['en', 'es'],
+      inLanguage: game.languages ?? ['es'],
       author: { '@id': ORG_ID },
       publisher: { '@id': ORG_ID },
     };

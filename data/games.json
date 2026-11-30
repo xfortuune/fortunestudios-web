@@ -7,111 +7,86 @@
       "featured": true,
       "status": "available",
       "cta": "play",
-      "genre": { "en": "Management / Strategy", "es": "Gestión / Estrategia" },
-      "schemaGenre": ["Simulation", "Strategy"],
-      "platforms": ["Web", "Android"],
+      "genre": { "en": "Career sim / Management", "es": "Simulación de carrera / Gestión" },
+      "schemaGenre": ["Simulation", "Management", "Card game"],
+      "platforms": ["Web"],
+      "languages": ["es"],
       "tagline": {
-        "en": "Build a poker empire from a single table.",
-        "es": "Levanta un imperio del póker desde una sola mesa."
+        "en": "From NL2 in your bedroom to high-stakes legend.",
+        "es": "De NL2 en tu habitación a leyenda de las high stakes."
       },
       "description": {
-        "en": "Start with one dusty table and grow it into the most famous card room in the city. Hire dealers, host tournaments and decide where every chip goes. A management game about poker, with no real money involved.",
-        "es": "Empieza con una mesa polvorienta y conviértela en la sala de cartas más famosa de la ciudad. Contrata crupieres, organiza torneos y decide adónde va cada ficha. Un juego de gestión sobre póker, sin dinero real."
+        "en": "A pixel-art career sim about an online poker player. Pick your specialty (cash games, tournaments or Sit & Go), then grind the micro stakes from your bedroom: play sessions, study, rest, protect your bankroll and keep tilt under control on the way to the high stakes. A simulation: no real money and no real poker site involved.",
+        "es": "Un simulador de carrera en pixel art sobre un jugador de póker online. Elige tu especialidad (cash, torneos o Sit & Go) y empieza en los micro límites desde tu habitación: juega sesiones, estudia, descansa, cuida tu bankroll y controla el tilt camino de las high stakes. Es una simulación: sin dinero real y sin ninguna sala de póker real."
       },
       "links": [
-        { "store": "web", "url": "https://TODO.itch.io/poker-tycoon" },
-        { "store": "googleplay", "url": "https://play.google.com/store/apps/details?id=TODO" }
+        { "store": "web", "url": "https://xfortuune.github.io/poker-tycoon/" }
       ],
       "price": 0,
-      "releaseDate": "2025-09-01",
+      "releaseDate": "2026-11-19",
       "trailerYoutubeId": "",
       "cover": "poker-tycoon/cover.png",
       "screenshots": ["poker-tycoon/shot-1.png", "poker-tycoon/shot-2.png", "poker-tycoon/shot-3.png"],
       "inSchema": true,
-      "_todo": "TODO: real tagline/description, links, release date, YouTube trailer ID, real cover and screenshots."
+      "_todo": "TODO: confirm release date (taken from the GitHub repo) and add a YouTube trailer ID if you make one."
     },
     {
       "slug": "oido-cocina",
-      "name": "Oído Cocina",
+      "name": "¡Oído, Cocina!",
       "featured": false,
       "status": "available",
       "cta": "play",
-      "genre": { "en": "Arcade / Cooking", "es": "Arcade / Cocina" },
-      "schemaGenre": ["Arcade", "Casual"],
-      "platforms": ["Web"],
+      "genre": { "en": "Co-op cooking / Restaurant management", "es": "Cocina cooperativa / Gestión de restaurante" },
+      "schemaGenre": ["Cooking", "Party", "Management"],
+      "platforms": ["Web", "Discord"],
+      "languages": ["es"],
       "tagline": {
-        "en": "Orders in, plates out. Keep the kitchen running.",
-        "es": "Entran comandas, salen platos. Que no pare la cocina."
+        "en": "Run a burger joint with your friends. Orders in, plates out.",
+        "es": "Saca adelante una hamburguesería con tus amigos. Entran comandas, salen platos."
       },
       "description": {
-        "en": "A fast cooking game set in a busy Spanish restaurant kitchen. Read the tickets, prep the ingredients and send every plate before the customer runs out of patience. Short rounds, rising chaos.",
-        "es": "Un juego de cocina frenético en la cocina de un restaurante español a tope. Lee las comandas, prepara los ingredientes y saca cada plato antes de que el cliente pierda la paciencia. Rondas cortas, caos creciente."
+        "en": "A cooperative pixel-art cooking game built for Discord Activities. Cook and plate burgers against the clock, then manage the restaurant between days: menu, pantry, staff and missions. Invite friends with your restaurant code, take on challenges or go head to head in Versus.",
+        "es": "Un juego cooperativo de cocina en pixel art pensado para Discord Activities. Cocina y emplata hamburguesas contra el reloj y gestiona el restaurante entre días: carta, despensa, personal y misiones. Invita a tus amigos con el código de tu restaurante, supera desafíos o enfrentaos en el modo Versus."
       },
       "links": [
-        { "store": "web", "url": "https://TODO.itch.io/oido-cocina" }
+        { "store": "web", "url": "https://oido-cocina-game.up.railway.app/" }
       ],
       "price": 0,
-      "releaseDate": "2025-03-01",
+      "releaseDate": "2026-11-11",
       "trailerYoutubeId": "",
       "cover": "oido-cocina/cover.png",
       "screenshots": ["oido-cocina/shot-1.png", "oido-cocina/shot-2.png", "oido-cocina/shot-3.png"],
       "inSchema": true,
-      "_todo": "TODO: real tagline/description, link, release date, trailer, images."
+      "_todo": "TODO: confirm release date (taken from the GitHub repo). If the game has a public Discord Activity or server invite, add it as a second link."
     },
     {
-      "slug": "nordic-defense",
-      "name": "Nordic Defense",
+      "slug": "muro-de-escudos",
+      "name": "Muro de Escudos",
       "featured": false,
-      "status": "beta",
+      "status": "available",
       "cta": "play",
-      "genre": { "en": "Tower defense", "es": "Tower defense" },
+      "genre": { "en": "Lane defense / Strategy", "es": "Defensa por carriles / Estrategia" },
       "schemaGenre": ["Strategy", "Tower defense"],
-      "platforms": ["Web", "PC"],
+      "platforms": ["Web"],
+      "languages": ["es"],
       "tagline": {
-        "en": "Hold the fjord against raids that learn.",
-        "es": "Defiende el fiordo de asaltos que aprenden."
+        "en": "Hold the great hall against trolls and creatures of the North.",
+        "es": "Defiende el gran salón de los trolls y criaturas del norte."
       },
       "description": {
-        "en": "A tower defense game set in a frozen Nordic land. Build along the fjord, upgrade between waves and survive raids that get smarter every night. Now in open beta: your feedback shapes the full release.",
-        "es": "Un tower defense en una tierra nórdica helada. Construye a lo largo del fiordo, mejora entre oleadas y sobrevive a asaltos que se vuelven más listos cada noche. En beta abierta: tus comentarios dan forma a la versión final."
+        "en": "A Viking lane-defense game inspired by Norse folklore. Choose your defenders, gather embers and hold the shield wall across 13 levels: from the village to the dark forest, the fjord, the glacier and Jotunheim, where the Ice Giant waits. Face nisse, huldras, lindworms and maras, and unlock nine kinds of defenders.",
+        "es": "Un juego de defensa por carriles de temática vikinga, inspirado en el folclore nórdico. Elige a tus defensores, recoge brasas y mantén el muro de escudos en 13 niveles: de la aldea al bosque oscuro, el fiordo, el glaciar y Jotunheim, donde espera el Gigante de hielo. Enfréntate a nisse, huldras, lindorms y maras, y desbloquea nueve tipos de defensores."
       },
       "links": [
-        { "store": "itch", "url": "https://TODO.itch.io/nordic-defense" }
+        { "store": "web", "url": "https://xfortuune.github.io/muro-de-escudos/" }
       ],
       "price": 0,
-      "releaseDate": "2026-10-01",
+      "releaseDate": "2026-11-14",
       "trailerYoutubeId": "",
-      "cover": "nordic-defense/cover.png",
-      "screenshots": ["nordic-defense/shot-1.png", "nordic-defense/shot-2.png", "nordic-defense/shot-3.png"],
+      "cover": "muro-de-escudos/cover.png",
+      "screenshots": ["muro-de-escudos/shot-1.png", "muro-de-escudos/shot-2.png", "muro-de-escudos/shot-3.png"],
       "inSchema": true,
-      "_todo": "TODO: real tagline/description, link (Steam page?), release date, trailer, images."
-    },
-    {
-      "slug": "next-game",
-      "name": "Untitled game",
-      "nameI18n": { "en": "Untitled game", "es": "Juego sin título" },
-      "featured": false,
-      "status": "coming-soon",
-      "cta": "notify",
-      "genre": { "en": "To be announced", "es": "Por anunciar" },
-      "schemaGenre": [],
-      "platforms": [],
-      "tagline": {
-        "en": "Our next launch. Sign up to hear about it first.",
-        "es": "Nuestro próximo lanzamiento. Apúntate para enterarte antes que nadie."
-      },
-      "description": {
-        "en": "We are working on our fourth game. Newsletter subscribers get early access before anyone else.",
-        "es": "Estamos trabajando en nuestro cuarto juego. Quienes estén en la newsletter tendrán acceso anticipado antes que nadie."
-      },
-      "links": [],
-      "price": null,
-      "releaseDate": "",
-      "trailerYoutubeId": "",
-      "cover": "next-game/cover.png",
-      "screenshots": [],
-      "inSchema": false,
-      "_todo": "TODO: name, description and art for the 4th game, or delete this entry if you only have 3 games."
+      "_todo": "TODO: confirm release date (taken from the GitHub repo) and whether it should show as Out now or Open beta."
     }
   ]
 }

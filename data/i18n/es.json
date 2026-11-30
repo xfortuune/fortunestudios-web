@@ -3,8 +3,8 @@
   "langName": "Español",
   "meta": {
     "title": "FortuneStudios | Estudio de videojuegos indie y juegos gratis",
-    "description": "FortuneStudios es un estudio de videojuegos indie con juegos gratis para navegador y móvil: {games}. Juega ya o recibe avisos de lanzamiento.",
-    "ogAlt": "FortuneStudios, estudio de videojuegos indie. Juegos gratis para navegador y móvil."
+    "description": "FortuneStudios es un estudio de videojuegos indie con juegos gratis para el navegador: {games}. Juega ya o recibe avisos de lanzamiento.",
+    "ogAlt": "FortuneStudios, estudio de videojuegos indie. Juegos gratis para el navegador."
   },
   "skip": "Saltar al contenido",
   "nav": {
@@ -22,19 +22,57 @@
   },
   "hero": {
     "kicker": "FortuneStudios, estudio de videojuegos indie",
-    "numbers": ["Ningún", "Un", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve", "Diez"],
-    "numbersAlt": ["Ninguno", "Uno", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve", "Diez"],
-    "launched": { "one": "{n} juego lanzado.", "other": "{n} juegos lanzados." },
-    "upcoming": { "one": "{n} a punto de despegar.", "other": "{n} a punto de despegar." },
-    "lede": "Gratis para jugar en el navegador, en PC y en el móvil. Hechos por un estudio independiente y pequeño que publica a menudo y escucha a quien juega.",
+    "numbers": [
+      "Ningún",
+      "Un",
+      "Dos",
+      "Tres",
+      "Cuatro",
+      "Cinco",
+      "Seis",
+      "Siete",
+      "Ocho",
+      "Nueve",
+      "Diez"
+    ],
+    "numbersAlt": [
+      "Ninguno",
+      "Uno",
+      "Dos",
+      "Tres",
+      "Cuatro",
+      "Cinco",
+      "Seis",
+      "Siete",
+      "Ocho",
+      "Nueve",
+      "Diez"
+    ],
+    "launched": {
+      "one": "{n} juego lanzado.",
+      "other": "{n} juegos lanzados."
+    },
+    "upcoming": {
+      "one": "{n} a punto de despegar.",
+      "other": "{n} a punto de despegar."
+    },
+    "lede": "Gratis para jugar en el navegador, sin descargas. Hechos por un estudio independiente y pequeño que publica a menudo y escucha a quien juega.",
     "ctaPrimary": "Juega a nuestros juegos",
     "ctaSecondary": "Recibe avisos de lanzamiento"
   },
   "games": {
     "title": "Nuestros juegos",
-    "intro": "Todos se pueden probar gratis. Abre uno en el navegador y estarás jugando en segundos.",
-    "status": { "available": "Disponible", "beta": "Beta abierta", "coming-soon": "Próximamente" },
-    "cta": { "play": "Jugar ahora", "wishlist": "Añadir a deseados", "notify": "Avisadme" },
+    "intro": "Todos son gratis y funcionan en el navegador. Abre uno y estarás jugando en segundos.",
+    "status": {
+      "available": "Disponible",
+      "beta": "Beta abierta",
+      "coming-soon": "Próximamente"
+    },
+    "cta": {
+      "play": "Jugar ahora",
+      "wishlist": "Añadir a deseados",
+      "notify": "Avisadme"
+    },
     "details": "Detalles",
     "detailsLabel": "Detalles de {name}",
     "platforms": "Plataformas",
@@ -51,7 +89,12 @@
     "trailerNote": "Se reproduce desde YouTube (youtube-nocookie.com).",
     "getIt": "Consigue el juego",
     "after": "¿No sabes por dónde empezar? {name} es gratis y funciona en el navegador.",
-    "afterCta": "Jugar a {name}"
+    "afterCta": "Jugar a {name}",
+    "language": "Idioma",
+    "langNames": {
+      "es": "Español",
+      "en": "Inglés"
+    }
   },
   "stores": {
     "web": "Jugar en el navegador",
@@ -67,23 +110,45 @@
     "mission": "Hacer juegos cortos y rejugables que respeten tu tiempo, tu dispositivo y tu bolsillo.",
     "valuesTitle": "Lo que nos importa",
     "values": [
-      { "name": "Primero, jugar", "text": "Cada idea se convierte en un prototipo jugable antes de pulirla." },
-      { "name": "Justos con quien juega", "text": "Sin pagar para ganar, sin trucos oscuros, sin cobros sorpresa." },
-      { "name": "Desarrollo abierto", "text": "Compartimos avances, hacemos betas abiertas y leemos cada mensaje en Discord." }
+      {
+        "name": "Primero, jugar",
+        "text": "Cada idea se convierte en un prototipo jugable antes de pulirla."
+      },
+      {
+        "name": "Justos con quien juega",
+        "text": "Sin pagar para ganar, sin trucos oscuros, sin cobros sorpresa."
+      },
+      {
+        "name": "Desarrollo abierto",
+        "text": "Compartimos avances, hacemos betas abiertas y leemos cada mensaje en Discord."
+      }
     ],
     "ai": "Usamos herramientas de IA en partes de nuestro desarrollo. Cada decisión de diseño y cada recurso final lo hace y revisa nuestro equipo."
   },
   "socialProof": {
     "title": "Lo que dicen quienes juegan",
     "stats": [
-      { "value": "TODO 10.000+", "label": "jugadores" },
-      { "value": "TODO 4,6/5", "label": "valoración media en itch.io" }
+      {
+        "value": "TODO 10.000+",
+        "label": "jugadores"
+      },
+      {
+        "value": "TODO 4,6/5",
+        "label": "valoración media en itch.io"
+      }
     ],
     "quotes": [
-      { "text": "TODO: pega aquí una reseña real.", "author": "TODO Nombre", "source": "itch.io" }
+      {
+        "text": "TODO: pega aquí una reseña real.",
+        "author": "TODO Nombre",
+        "source": "itch.io"
+      }
     ],
     "awards": [
-      { "name": "TODO Premio o selección en festival", "year": "2026" }
+      {
+        "name": "TODO Premio o selección en festival",
+        "year": "2026"
+      }
     ]
   },
   "newsletter": {
@@ -112,12 +177,34 @@
   "faq": {
     "title": "Preguntas frecuentes",
     "items": [
-      { "q": "¿Vuestros juegos son gratis?", "a": "Sí. Todos nuestros juegos actuales son gratis. Si algún día publicamos uno de pago, el precio estará claro en su tienda antes de que descargues nada." },
-      { "q": "¿En qué plataformas puedo jugar?", "a": "La mayoría funciona en cualquier navegador moderno, en ordenador o móvil. Algunos también están en PC y Android. Cada juego de la lista indica sus plataformas." },
-      { "q": "¿Cómo informo de un error o contacto con vosotros?", "a": "Escribe a {contact} o publica en el canal de errores de nuestro Discord. Indica el juego, tu dispositivo y qué pasó." },
-      { "q": "¿Puedo hacer directos o vídeos de vuestros juegos?", "a": "Sí, y puedes monetizarlos. Para claves, versiones anticipadas o entrevistas, escribe a {press}." },
-      { "q": "¿Aceptáis colaboraciones?", "a": "Nos gusta trabajar con artistas, músicos, traductores, editoras y otros estudios. Cuéntanos tu idea en {contact}." },
-      { "q": "¿Me rastreáis o usáis cookies?", "a": "Nuestra web usa analítica respetuosa con la privacidad y sin cookies. Solo guardamos tu email si te apuntas a los avisos de lanzamiento, y puedes darte de baja cuando quieras." }
+      {
+        "q": "¿Vuestros juegos son gratis?",
+        "a": "Sí. Todos nuestros juegos actuales son gratis. Si algún día publicamos uno de pago, el precio estará claro en su tienda antes de que descargues nada."
+      },
+      {
+        "q": "¿En qué plataformas puedo jugar?",
+        "a": "Todos nuestros juegos funcionan en un navegador moderno, sin instalar nada. ¡Oído, Cocina! está pensado también para jugar con amigos en Discord. Cada juego indica sus plataformas en la lista de arriba."
+      },
+      {
+        "q": "¿Vuestros juegos están en inglés?",
+        "a": "Ahora mismo nuestros juegos están en español. Las versiones en inglés están en nuestra lista: apúntate a los avisos de lanzamiento para enterarte cuando estén listas."
+      },
+      {
+        "q": "¿Cómo informo de un error o contacto con vosotros?",
+        "a": "Escribe a {contact} o publica en el canal de errores de nuestro Discord. Indica el juego, tu dispositivo y qué pasó."
+      },
+      {
+        "q": "¿Puedo hacer directos o vídeos de vuestros juegos?",
+        "a": "Sí, y puedes monetizarlos. Para claves, versiones anticipadas o entrevistas, escribe a {press}."
+      },
+      {
+        "q": "¿Aceptáis colaboraciones?",
+        "a": "Nos gusta trabajar con artistas, músicos, traductores, editoras y otros estudios. Cuéntanos tu idea en {contact}."
+      },
+      {
+        "q": "¿Me rastreáis o usáis cookies?",
+        "a": "Nuestra web usa analítica respetuosa con la privacidad y sin cookies. Solo guardamos tu email si te apuntas a los avisos de lanzamiento, y puedes darte de baja cuando quieras."
+      }
     ]
   },
   "contact": {
@@ -156,9 +243,21 @@
     "back": "Volver a FortuneStudios",
     "updated": "Última actualización: {date}",
     "pages": {
-      "notice": { "slug": "aviso-legal", "title": "Aviso legal", "description": "Aviso legal e información del titular de la web de FortuneStudios." },
-      "privacy": { "slug": "privacidad", "title": "Política de privacidad", "description": "Cómo trata FortuneStudios los datos personales, conforme al RGPD." },
-      "cookies": { "slug": "cookies", "title": "Política de cookies", "description": "Qué cookies y tecnologías similares usa la web de FortuneStudios." }
+      "notice": {
+        "slug": "aviso-legal",
+        "title": "Aviso legal",
+        "description": "Aviso legal e información del titular de la web de FortuneStudios."
+      },
+      "privacy": {
+        "slug": "privacidad",
+        "title": "Política de privacidad",
+        "description": "Cómo trata FortuneStudios los datos personales, conforme al RGPD."
+      },
+      "cookies": {
+        "slug": "cookies",
+        "title": "Política de cookies",
+        "description": "Qué cookies y tecnologías similares usa la web de FortuneStudios."
+      }
     }
   }
 }
