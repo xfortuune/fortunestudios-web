@@ -1,12 +1,57 @@
 /* Scroll effects ("Launch pad" motion layer).
    - Pure CSS scroll-driven animations: no JavaScript, no scroll listeners.
-   - Only transform and opacity are animated, so the compositor does the work.
+   - Mostly transform, opacity and clip-path; text keeps full contrast at every frame.
    - Browsers without animation-timeline, and visitors who prefer reduced motion,
-     simply see the static page. */
+     see the static page.
+   - Animations are written with longhand properties on purpose: the CSS minifier
+     folds `animation-timeline` into the `animation` shorthand, which Chrome rejects. */
+
+/* Typed custom properties so the telemetry numbers can be animated. */
+@property --alt {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+@property --spd {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* 1. Launch trajectory: progress line under the sticky header */
+    /* ---------------------------------------------------------------
+       0. Starfield: two dot layers drifting at different speeds behind the page
+       --------------------------------------------------------------- */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0 0 -60vh 0;
+      z-index: -1;
+      pointer-events: none;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+    }
+    body::before {
+      background-image:
+        radial-gradient(circle at 20% 30%, rgb(32 35 43 / 0.16) 1px, transparent 1.6px),
+        radial-gradient(circle at 70% 80%, rgb(32 35 43 / 0.12) 1px, transparent 1.6px);
+      background-size: 180px 180px, 240px 240px;
+      animation-name: fs-stars-slow;
+    }
+    body::after {
+      background-image:
+        radial-gradient(circle at 50% 50%, rgb(255 79 0 / 0.35) 1.2px, transparent 2px),
+        radial-gradient(circle at 10% 60%, rgb(32 35 43 / 0.2) 1.4px, transparent 2.2px);
+      background-size: 420px 420px, 300px 300px;
+      animation-name: fs-stars-fast;
+    }
+
+    /* ---------------------------------------------------------------
+       1. Launch trajectory: progress line under the sticky header
+       --------------------------------------------------------------- */
     .site-header::after {
       content: '';
       position: absolute;
@@ -23,30 +68,54 @@
       animation-timeline: scroll(root);
     }
 
-    /* 2. Hero lift-off: orbit swings away, grid drifts, headline lags behind */
-    .orbit-wrap {
-      animation-name: fs-orbit-away;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-    .hero-grid {
-      animation-name: fs-grid-drift;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-    .hero-inner {
-      animation-name: fs-hero-lag;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root);
-      animation-range: 0 90vh;
+    /* ---------------------------------------------------------------
+       2. Hero launch sequence: the hero pins while scrolling drives the liftoff
+       --------------------------------------------------------------- */
+    @media (min-height: 620px) {
+      /* Layout of the pinned stage (height, sticky, HUD display) lives in Hero.astro,
+         because Astro scoped styles there outrank global selectors. */
+      .orbit-runner,
+      .orbit-body,
+      .orbit-ring,
+      .orbit-wrap,
+      .hero-grid,
+      .hero-main .w,
+      .hero-kicker,
+      .hero-lede,
+      .hero-ctas,
+      .hud,
+      .hero-arrival,
+      .hud-alt,
+      .hud-speed,
+      .hud-bar span {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --launch;
+        animation-range: contain 5% contain 100%;
+      }
+      .orbit-runner { animation-name: fs-run; }
+      .orbit-body { animation-name: fs-planet; }
+      .orbit-ring { transform-box: fill-box; transform-origin: center; animation-name: fs-ring; }
+      .orbit-wrap { animation-name: fs-orbit-zoom; }
+      .hero-grid { animation-name: fs-grid-launch; }
+      .hero-main .w:nth-child(odd) { animation-name: fs-split-left; animation-range: contain 30% contain 80%; }
+      .hero-main .w:nth-child(even) { animation-name: fs-split-right; animation-range: contain 30% contain 80%; }
+      .hero-kicker { animation-name: fs-lift-out; animation-range: contain 20% contain 45%; }
+      .hero-lede { animation-name: fs-lift-out; animation-range: contain 25% contain 55%; }
+      .hero-ctas { animation-name: fs-lift-out; animation-range: contain 30% contain 60%; }
+      .hud { animation-name: fs-hud; }
+      .hero-arrival { animation-name: fs-arrive; }
+      .hud-alt { animation-name: fs-alt; counter-reset: alt var(--alt); }
+      .hud-speed { animation-name: fs-spd; counter-reset: spd var(--spd); }
+      .hud-alt::after { content: counter(alt); }
+      .hud-speed::after { content: counter(spd); }
+      .hud-bar span { animation-name: fs-draw; }
+
     }
 
-    /* 3a. Section headings: rise in with a light sweep */
+    /* ---------------------------------------------------------------
+       3. Section headings: rise in with a light sweep
+       --------------------------------------------------------------- */
     .section-head,
     .studio-intro,
     .nl-intro,
@@ -85,7 +154,10 @@
       pointer-events: none;
     }
 
-    /* 3b. Featured game: 3D tilt into place + scanner line */
+    /* ---------------------------------------------------------------
+       4. Games: featured tilt + scanner, window parallax inside covers,
+          rows wipe in with a telemetry line
+       --------------------------------------------------------------- */
     .featured-media {
       position: relative;
       animation-name: fs-tilt;
@@ -112,6 +184,14 @@
       animation-range: entry 10% cover 50%;
       pointer-events: none;
     }
+    .featured-media img,
+    .row-thumb img {
+      animation-name: fs-window;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
     .featured-text {
       animation-name: fs-rise;
       animation-timing-function: linear;
@@ -119,8 +199,6 @@
       animation-timeline: view();
       animation-range: entry 0% cover 35%;
     }
-
-    /* 3c. Game rows arrive from the right; their telemetry line draws in */
     .game-row {
       position: relative;
       border-bottom-color: transparent;
@@ -146,51 +224,119 @@
       animation-range: entry 20% cover 45%;
     }
 
-    /* 4. Departure-board ticker: rows slide in opposite directions */
-    .ticker-names {
-      animation-name: fs-ticker-left;
+    /* ---------------------------------------------------------------
+       5. Departure-board ticker: rows slide in opposite directions
+       --------------------------------------------------------------- */
+    .ticker-names,
+    .ticker-phrases {
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
     }
-    .ticker-phrases {
-      animation-name: fs-ticker-right;
+    .ticker-names { animation-name: fs-ticker-left; }
+    .ticker-phrases { animation-name: fs-ticker-right; }
+
+    /* ---------------------------------------------------------------
+       6. Studio: the story "loads" line by line as you read it
+       --------------------------------------------------------------- */
+    .studio-intro .lede {
+      background-image: linear-gradient(to bottom, var(--graphite) 50%, var(--dust) 50%);
+      background-size: 100% 200%;
+      background-position: 0 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation-name: fs-scrub;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 55%;
+    }
+
+    /* ---------------------------------------------------------------
+       7. Newsletter: signal rings radiate behind the section
+       --------------------------------------------------------------- */
+    .newsletter {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .newsletter::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      width: 900px;
+      height: 900px;
+      right: -260px;
+      top: 50%;
+      margin-top: -450px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, transparent 0 58px, rgb(255 79 0 / 0.16) 59px 60px, transparent 61px 120px);
+      pointer-events: none;
+      animation-name: fs-signal;
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
     }
 
-    /* 5. Lists: values, FAQ items, newsletter form, contact actions */
+    /* ---------------------------------------------------------------
+       8. Lists: values, FAQ (alternating sides), forms, contact
+       --------------------------------------------------------------- */
     .values > div,
-    .faq-item,
     .nl-form,
     .band-actions,
-    .games-after {
+    .games-after,
+    .faq-item {
       animation-name: fs-rise-small;
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% cover 25%;
     }
-    .faq-item:nth-child(2n) { animation-range: entry 8% cover 30%; }
+    .faq-item:nth-child(odd) { animation-name: fs-from-left; }
+    .faq-item:nth-child(even) { animation-name: fs-from-right; animation-range: entry 6% cover 28%; }
     .values > div:nth-child(2) { animation-range: entry 6% cover 28%; }
     .values > div:nth-child(3) { animation-range: entry 12% cover 32%; }
+
+    /* ---------------------------------------------------------------
+       9. Dark band opens like a hatch as it enters
+       --------------------------------------------------------------- */
+    .band {
+      animation-name: fs-hatch;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
   }
 }
 
+/* ---------------- keyframes ---------------- */
 @keyframes fs-progress { to { transform: scaleX(1); } }
-@keyframes fs-orbit-away {
-  to { transform: translate3d(8%, -6%, 0) rotate(18deg) scale(1.25); opacity: 0.35; }
+@keyframes fs-stars-slow { to { transform: translate3d(0, -18vh, 0); } }
+@keyframes fs-stars-fast { to { transform: translate3d(0, -55vh, 0); } }
+
+/* launch sequence */
+@keyframes fs-run { from { stroke-dashoffset: -0.45; } to { stroke-dashoffset: -1.45; } }
+@keyframes fs-planet { to { transform: scale(1.9); } }
+@keyframes fs-ring { to { transform: rotate(200deg) scale(1.3); } }
+@keyframes fs-orbit-zoom { to { transform: scale(1.18) translate3d(-3%, 2%, 0); } }
+@keyframes fs-grid-launch { to { transform: translate3d(0, 30%, 0) scale(1.4); } }
+@keyframes fs-split-left { to { transform: translate3d(-70vw, -6vh, 0) rotate(-6deg); } }
+@keyframes fs-split-right { to { transform: translate3d(70vw, 6vh, 0) rotate(6deg); } }
+@keyframes fs-lift-out { to { transform: translate3d(0, -60px, 0); opacity: 0; } }
+@keyframes fs-hud { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -12vh, 0); } }
+@keyframes fs-arrive {
+  0%, 74% { visibility: hidden; clip-path: inset(0 0 100% 0); transform: translate(-50%, -30%); }
+  75% { visibility: visible; clip-path: inset(0 0 100% 0); transform: translate(-50%, -30%); }
+  92%, 100% { visibility: visible; clip-path: inset(-20% -10% -20% -10%); transform: translate(-50%, -50%); }
 }
-@keyframes fs-grid-drift { to { transform: translate3d(0, -18%, 0); } }
-@keyframes fs-hero-lag {
-  0% { transform: none; opacity: 1; }
-  55% { opacity: 1; }
-  100% { transform: translate3d(0, 22vh, 0); opacity: 0.2; }
-}
-/* Reveals use clip-path wipes instead of fading opacity, so text keeps full contrast at every frame. */
+@keyframes fs-alt { to { --alt: 400; } }
+@keyframes fs-spd { to { --spd: 27600; } }
+
+/* reveals: clip-path wipes keep text at full contrast at every frame */
 @keyframes fs-rise {
   from { transform: translate3d(0, 48px, 0); clip-path: inset(0 -5% 100% -5%); }
   to { transform: none; clip-path: inset(-25% -5% -25% -5%); }
@@ -198,6 +344,14 @@
 @keyframes fs-rise-small {
   from { transform: translate3d(0, 28px, 0); clip-path: inset(0 -5% 100% -5%); }
   to { transform: none; clip-path: inset(-25% -5% -25% -5%); }
+}
+@keyframes fs-from-right {
+  from { transform: translate3d(72px, 0, 0); clip-path: inset(-10% -5% -10% 100%); }
+  to { transform: none; clip-path: inset(-10% -5% -10% -5%); }
+}
+@keyframes fs-from-left {
+  from { transform: translate3d(-72px, 0, 0); clip-path: inset(-10% 100% -10% -5%); }
+  to { transform: none; clip-path: inset(-10% -5% -10% -5%); }
 }
 @keyframes fs-sweep { to { transform: translateX(110%); } }
 @keyframes fs-tilt {
@@ -210,9 +364,9 @@
   90% { opacity: 1; }
   100% { transform: translateY(560%); opacity: 0; }
 }
-@keyframes fs-from-right {
-  from { transform: translate3d(72px, 0, 0); clip-path: inset(-10% -5% -10% 100%); }
-  to { transform: none; clip-path: inset(-10% -5% -10% -5%); }
+@keyframes fs-window {
+  from { transform: scale(1.14) translate3d(0, -5%, 0); }
+  to { transform: scale(1.14) translate3d(0, 5%, 0); }
 }
 @keyframes fs-draw {
   from { transform: scaleX(0); }
@@ -225,4 +379,13 @@
 @keyframes fs-ticker-right {
   from { transform: translate3d(-33%, 0, 0); }
   to { transform: translate3d(0, 0, 0); }
+}
+@keyframes fs-scrub { to { background-position: 0 0; } }
+@keyframes fs-signal {
+  from { transform: scale(0.55) rotate(0deg); opacity: 0.4; }
+  to { transform: scale(1.35) rotate(25deg); opacity: 1; }
+}
+@keyframes fs-hatch {
+  from { clip-path: inset(0 7% 0 7% round 56px 56px 0 0); }
+  to { clip-path: inset(0 0 0 0 round 0); }
 }

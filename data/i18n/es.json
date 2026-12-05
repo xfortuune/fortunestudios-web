@@ -266,5 +266,12 @@
     "En tu navegador",
     "Hecho indie",
     "Juega con amigos"
-  ]
+  ],
+  "hud": {
+    "altitude": "Altitud",
+    "speed": "Velocidad",
+    "hint": "Haz scroll para despegar",
+    "arrival": "Órbita alcanzada. Tu primer juego está a un clic.",
+    "arrivalCta": "Elegir juego"
+  }
 }

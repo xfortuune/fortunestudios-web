@@ -253,5 +253,12 @@
     "Runs in your browser",
     "Indie made",
     "Play with friends"
-  ]
+  ],
+  "hud": {
+    "altitude": "Altitude",
+    "speed": "Speed",
+    "hint": "Scroll to launch",
+    "arrival": "Orbit reached. Your first game is one click away.",
+    "arrivalCta": "Choose a game"
+  }
 }
