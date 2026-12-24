@@ -18,6 +18,13 @@
   initial-value: 0;
 }
 
+/* Porthole radius: shared by the clipped game view and its ring. */
+@property --port {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* ---------------------------------------------------------------
@@ -79,6 +86,7 @@
       .orbit-ring,
       .orbit-wrap,
       .hero-grid,
+      .hero-night,
       .hero-main .w,
       .hero-kicker,
       .hero-lede,
@@ -98,11 +106,13 @@
       .orbit-ring { transform-box: fill-box; transform-origin: center; animation-name: fs-ring; }
       .orbit-wrap { animation-name: fs-orbit-zoom; }
       .hero-grid { animation-name: fs-grid-launch; }
-      .hero-main .w:nth-child(odd) { animation-name: fs-split-left; animation-range: contain 30% contain 80%; }
-      .hero-main .w:nth-child(even) { animation-name: fs-split-right; animation-range: contain 30% contain 80%; }
+      .hero-main .w:nth-child(odd) { animation-name: fs-split-left; animation-range: contain 22% contain 62%; }
+      .hero-main .w:nth-child(even) { animation-name: fs-split-right; animation-range: contain 22% contain 62%; }
       .hero-kicker { animation-name: fs-lift-out; animation-range: contain 20% contain 45%; }
       .hero-lede { animation-name: fs-lift-out; animation-range: contain 25% contain 55%; }
       .hero-ctas { animation-name: fs-lift-out; animation-range: contain 30% contain 60%; }
+      .hero-night { animation-name: fs-night; animation-range: contain 42% contain 72%; }
+      .hero-ctas:focus-within { animation-name: none; }
       .hud { animation-name: fs-hud; }
       .hero-arrival { animation-name: fs-arrive; }
       .hud-alt { animation-name: fs-alt; counter-reset: alt var(--alt); }
@@ -114,7 +124,7 @@
     }
 
     /* ---------------------------------------------------------------
-       3. Section headings: rise in with a light sweep
+       3. Section headings: wipe up into place
        --------------------------------------------------------------- */
     .section-head,
     .studio-intro,
@@ -127,101 +137,37 @@
       animation-timeline: view();
       animation-range: entry 5% cover 30%;
     }
-    .section-head .h2,
-    .studio-intro .h2,
-    .nl-intro .h2,
-    .band-intro .h2,
-    .faq-grid > .h2 {
-      position: relative;
-      /* clip the sweep sideways only, so descenders are never cut */
-      clip-path: inset(-0.4em 0);
-    }
-    .section-head .h2::after,
-    .studio-intro .h2::after,
-    .nl-intro .h2::after,
-    .band-intro .h2::after,
-    .faq-grid > .h2::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(100deg, transparent 30%, rgb(255 79 0 / 0.35) 48%, rgb(255 255 255 / 0.5) 50%, transparent 66%);
-      transform: translateX(-110%);
-      animation-name: fs-sweep;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 45%;
-      pointer-events: none;
-    }
-
     /* ---------------------------------------------------------------
-       4. Games: featured tilt + scanner, window parallax inside covers,
-          rows wipe in with a telemetry line
+       4. Destinations: each game is seen through a porthole that opens to
+          full screen, swallowing its name; then its panel docks.
        --------------------------------------------------------------- */
-    .featured-media {
-      position: relative;
-      animation-name: fs-tilt;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
+    @media (min-height: 620px) {
+      .dock-port,
+      .dock-view img,
+      .dock-ring,
+      .dock-name,
+      .dock-info {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --dock;
+      }
+      .dock-port { animation-name: fs-port; animation-timing-function: ease-in; animation-range: entry 40% contain 62%; }
+      .dock-view img { animation-name: fs-dive; animation-range: contain 0% contain 100%; }
+      .dock-ring { animation-name: fs-ring-turn; animation-range: entry 0% contain 62%; }
+      .dock-name { animation-name: fs-name-drift; animation-range: entry 0% contain 60%; }
+      .dock-info { animation-name: fs-panel; animation-range: contain 55% contain 76%; }
+      @media (max-width: 899px) {
+        .dock-info { animation-range: contain 4% contain 30%; }
+      }
+      /* Keyboard users always see the panel they are in. */
+      .dock-info:focus-within { animation-name: none; }
     }
-    .featured-media::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 18%;
-      background: linear-gradient(to bottom, transparent, rgb(255 79 0 / 0.28) 80%, rgb(255 79 0 / 0.9));
-      box-shadow: 0 1px 0 rgb(255 79 0 / 0.9);
-      transform: translateY(-100%);
-      opacity: 0;
-      animation-name: fs-scan;
+    .horizon span {
+      animation-name: fs-touchdown;
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: view();
-      animation-range: entry 10% cover 50%;
-      pointer-events: none;
-    }
-    .featured-media img,
-    .row-thumb img {
-      animation-name: fs-window;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-    .featured-text {
-      animation-name: fs-rise;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 35%;
-    }
-    .game-row {
-      position: relative;
-      border-bottom-color: transparent;
-      animation-name: fs-from-right;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 35%;
-    }
-    .game-row::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 1px;
-      background: linear-gradient(to right, var(--orange), var(--mist) 30%);
-      transform-origin: 0 50%;
-      animation-name: fs-draw;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 20% cover 45%;
+      animation-range: entry 10% cover 48%;
     }
 
     /* ---------------------------------------------------------------
@@ -252,6 +198,15 @@
       animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 40% cover 55%;
+    }
+
+    /* The mission widens word by word along Archivo's width axis. */
+    .mw > span {
+      animation-name: fs-widen;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 48%;
     }
 
     /* ---------------------------------------------------------------
@@ -295,6 +250,8 @@
       animation-timeline: view();
       animation-range: entry 0% cover 25%;
     }
+    /* Side entrances must not widen the page. */
+    .faq { overflow-x: clip; }
     .faq-item:nth-child(odd) { animation-name: fs-from-left; }
     .faq-item:nth-child(even) { animation-name: fs-from-right; animation-range: entry 6% cover 28%; }
     .values > div:nth-child(2) { animation-range: entry 6% cover 28%; }
@@ -353,20 +310,26 @@
   from { transform: translate3d(-72px, 0, 0); clip-path: inset(-10% 100% -10% -5%); }
   to { transform: none; clip-path: inset(-10% -5% -10% -5%); }
 }
-@keyframes fs-sweep { to { transform: translateX(110%); } }
-@keyframes fs-tilt {
-  from { opacity: 0.2; transform: perspective(1200px) rotateX(22deg) rotateY(-10deg) scale(0.86) translate3d(0, 60px, 0); }
-  to { opacity: 1; transform: none; }
+@keyframes fs-night { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fs-port {
+  0% { --port: 0px; }
+  45% { --port: 19vmin; }
+  100% { --port: 110vmax; }
 }
-@keyframes fs-scan {
-  0% { transform: translateY(-100%); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(560%); opacity: 0; }
+@keyframes fs-dive { from { transform: scale(1.4); } to { transform: scale(1.02); } }
+@keyframes fs-ring-turn { to { transform: rotate(140deg); } }
+@keyframes fs-name-drift {
+  from { transform: translate3d(18vw, 0, 0); }
+  to { transform: translate3d(-18vw, 0, 0); }
 }
-@keyframes fs-window {
-  from { transform: scale(1.14) translate3d(0, -5%, 0); }
-  to { transform: scale(1.14) translate3d(0, 5%, 0); }
+@keyframes fs-panel {
+  from { transform: translate3d(0, 60px, 0); clip-path: inset(100% 0 0 0); }
+  to { transform: none; clip-path: inset(0); }
+}
+@keyframes fs-touchdown { from { transform: translate3d(0, 32%, 0) scaleX(0.75); } to { transform: translate3d(0, 0, 0) scaleX(1.15); } }
+@keyframes fs-widen {
+  from { font-stretch: 62%; font-weight: 300; }
+  to { font-stretch: 125%; font-weight: 800; }
 }
 @keyframes fs-draw {
   from { transform: scaleX(0); }

@@ -81,7 +81,8 @@
     "langNames": {
       "es": "Spanish",
       "en": "English"
-    }
+    },
+    "jump": "Jump to a game"
   },
   "stores": {
     "web": "Play in browser",

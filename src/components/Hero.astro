@@ -16,6 +16,7 @@ const words = `${line1} ${line2}`.trim().split(/\s+/);
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-stage">
     <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-night" aria-hidden="true"></div>
     <div class="orbit-wrap" aria-hidden="true">
       <svg class="orbit" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" focusable="false">
         <g class="orbit-body">
@@ -42,7 +43,7 @@ const words = `${line1} ${line2}`.trim().split(/\s+/);
     </div>
 
     <!-- End of the launch sequence: only shown where it runs (see motion.css). -->
-    <div class="hero-arrival">
+    <div class="hero-arrival on-dark">
       <p class="display hero-arrival-text">{hud.arrival}</p>
       <a class="btn btn-primary" href="#games" data-event="play_click" data-location="hero-arrival">{hud.arrivalCta}</a>
     </div>
@@ -102,6 +103,17 @@ const words = `${line1} ${line2}`.trim().split(/\s+/);
     background-size: 64px 64px;
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 65% 50%, #000 30%, transparent 75%);
     mask-image: radial-gradient(ellipse 70% 60% at 65% 50%, #000 30%, transparent 75%);
+  }
+  /* Above the atmosphere: graphite sky with stars, revealed by altitude. */
+  .hero-night {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background-color: var(--graphite);
+    background-image:
+      radial-gradient(circle at 22% 31%, rgb(237 239 242 / 0.8) 1px, transparent 1.7px),
+      radial-gradient(circle at 71% 78%, rgb(237 239 242 / 0.5) 1px, transparent 1.7px);
+    background-size: 210px 210px, 130px 130px;
   }
   .orbit-planet {
     fill: none;
@@ -164,6 +176,7 @@ const words = `${line1} ${line2}`.trim().split(/\s+/);
 
   .hero-arrival {
     display: none;
+    background: none;
     position: absolute;
     left: 50%;
     top: 50%;
@@ -260,6 +273,17 @@ const words = `${line1} ${line2}`.trim().split(/\s+/);
       }
       .hero-arrival {
         display: grid;
+      }
+      /* Sit inside the planet outline on wide screens. */
+      @media (min-width: 1000px) {
+        .hero-arrival {
+          left: 65%;
+          top: 54%;
+          width: 23rem;
+        }
+      }
+      .hero-night {
+        display: block;
       }
     }
     @media (prefers-reduced-motion: no-preference) and (min-height: 620px) and (max-width: 720px) {

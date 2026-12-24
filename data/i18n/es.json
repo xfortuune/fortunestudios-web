@@ -94,7 +94,8 @@
     "langNames": {
       "es": "Español",
       "en": "Inglés"
-    }
+    },
+    "jump": "Ir a un juego"
   },
   "stores": {
     "web": "Jugar en el navegador",

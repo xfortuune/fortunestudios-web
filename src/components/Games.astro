@@ -9,76 +9,66 @@ interface Props { lang: 'en' | 'es' }
 const { lang } = Astro.props;
 const s = t(lang);
 const g = s.games;
-const others = games.filter((x) => x !== featuredGame);
+// The featured game is always the first destination.
+const route = [featuredGame, ...games.filter((x) => x !== featuredGame)];
 const fName = gameName(featuredGame, lang);
 const fLink = primaryLink(featuredGame);
 ---
-<section class="section games" id="games" aria-labelledby="games-title">
-  <div class="wrap">
+<section class="games on-dark" id="games" aria-labelledby="games-title">
+  <div class="wrap games-intro">
     <div class="section-head">
       <h2 id="games-title" class="display h2">{g.title}</h2>
       <p class="lede">{g.intro}</p>
     </div>
+    <nav class="route" aria-label={g.jump}>
+      <ul>
+        {route.map((game) => <li><a href={`#play-${game.slug}`}>{gameName(game, lang)}</a></li>)}
+      </ul>
+    </nav>
+  </div>
 
-    <article class="featured" aria-labelledby={`featured-${featuredGame.slug}`}>
-      <div class="featured-text">
-        <span class={`status status-${featuredGame.status}`}>{g.status[featuredGame.status]}</span>
-        <h3 class="display featured-name" id={`featured-${featuredGame.slug}`}>{fName}</h3>
-        <p class="featured-tagline">{featuredGame.tagline[lang]}</p>
-        <p class="muted">{featuredGame.description[lang]}</p>
-        <p class="meta muted">{featuredGame.genre[lang]}{featuredGame.platforms.length > 0 && <>, {featuredGame.platforms.join(', ')}</>}</p>
-        <div class="btn-row">
-          <GameLinks game={featuredGame} lang={lang} location="featured" />
-          <button type="button" class="btn-text" data-dialog-open={`game-${featuredGame.slug}`} aria-haspopup="dialog">
-            {g.details}<span class="sr-only">: {fName}</span>
-          </button>
-        </div>
-      </div>
-      <button type="button" class="featured-media" data-dialog-open={`game-${featuredGame.slug}`} aria-haspopup="dialog" aria-label={fill(g.detailsLabel, { name: fName })}>
-        <Picture
-          src={gameImage(featuredGame.cover)}
-          formats={['avif']}
-          fallbackFormat="webp"
-          widths={[400, 640, 960, 1280]}
-          sizes="(min-width: 1100px) 680px, (min-width: 900px) 58vw, 92vw"
-          alt={fill(g.coverAlt, { name: fName, tagline: featuredGame.tagline[lang] })}
-          loading="lazy"
-          decoding="async"
-        />
-      </button>
-    </article>
-
-    <ul class="game-list">
-      {others.map((game) => {
-        const name = gameName(game, lang);
-        return (
-          <li class="game-row">
-            <div class="row-thumb" data-dialog-open={`game-${game.slug}`}>
+  {route.map((game) => {
+    const name = gameName(game, lang);
+    const [fx, fy] = game.focus ?? [50, 50];
+    return (
+      <article class:list={['dock', fx < 50 && 'dock-flip']} style={`--fx:${fx}%;--fy:${fy}%`} aria-labelledby={`dock-${game.slug}`}>
+        <span class="dock-anchor" id={`play-${game.slug}`}></span>
+        <div class="dock-stage">
+          <div class="dock-port">
+            <p class="dock-name display" aria-hidden="true">{name}</p>
+            <div class="dock-view" data-dialog-open={`game-${game.slug}`}>
               <Picture
                 src={gameImage(game.cover)}
                 formats={['avif']}
-          fallbackFormat="webp"
-                widths={[240, 480]}
-                sizes="(min-width: 900px) 200px, 40vw"
-                alt=""
+                fallbackFormat="webp"
+                widths={[480, 800, 1200, 1600]}
+                sizes="100vw"
+                alt={fill(g.coverAlt, { name, tagline: game.tagline[lang] })}
                 loading="lazy"
                 decoding="async"
               />
             </div>
-            <div class="row-main">
-              <h3 class="display row-name">
-                <button type="button" class="row-open" data-dialog-open={`game-${game.slug}`} aria-haspopup="dialog">{name}</button>
-              </h3>
-              <p class="muted row-tagline">{game.tagline[lang]}</p>
+            <span class="dock-ring" aria-hidden="true"></span>
+          </div>
+          <div class="dock-info">
+            <span class={`status status-${game.status}`}>{g.status[game.status]}</span>
+            <h3 class="display dock-title" id={`dock-${game.slug}`}>{name}</h3>
+            <p class="dock-tagline">{game.tagline[lang]}</p>
+            <p class="muted dock-desc">{game.description[lang]}</p>
+            <p class="muted dock-meta">{game.genre[lang]}{game.platforms.length > 0 && <>, {game.platforms.join(', ')}</>}</p>
+            <div class="btn-row">
+              <GameLinks game={game} lang={lang} location={game === featuredGame ? 'featured' : 'list'} />
+              <button type="button" class="btn-text" data-dialog-open={`game-${game.slug}`} aria-haspopup="dialog">
+                {g.details}<span class="sr-only">: {name}</span>
+              </button>
             </div>
-            <p class="row-platforms muted">{game.platforms.length > 0 ? game.platforms.join(', ') : g.releaseTba}</p>
-            <p class="row-status"><span class={`status status-${game.status}`}>{g.status[game.status]}</span></p>
-            <div class="row-cta"><GameLinks game={game} lang={lang} location="list" size="small" /></div>
-          </li>
-        );
-      })}
-    </ul>
+          </div>
+        </div>
+      </article>
+    );
+  })}
 
+  <div class="wrap">
     <div class="games-after">
       <p>{fill(g.after, { name: fName })}</p>
       {fLink && (
@@ -89,119 +79,208 @@ const fLink = primaryLink(featuredGame);
     </div>
   </div>
 
-  {games.map((game) => <GameModal game={game} lang={lang} />)}
+  <!-- Touchdown: the lunar horizon rises and brings the page back to daylight. -->
+  <div class="horizon" aria-hidden="true"><span></span></div>
 </section>
 
+{games.map((game) => <GameModal game={game} lang={lang} />)}
+
 <style is:global>
-  /* ---------- featured ---------- */
-  .featured {
+  .games-intro {
+    padding-top: var(--section);
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+  }
+  .games-intro .section-head {
+    margin-bottom: 2rem;
+  }
+  .games .lede,
+  .games .status-coming-soon {
+    color: var(--on-dark-muted);
+  }
+  .route ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+  }
+  .route a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    font-stretch: var(--wide);
+  }
+
+  /* ---------- destinations: static layout (no scroll timelines / reduced motion) ---------- */
+  .dock {
+    position: relative;
+  }
+  .dock-anchor {
+    position: absolute;
+    top: 0;
+  }
+  .dock-stage {
     display: grid;
     gap: clamp(1.5rem, 4vw, 3.5rem);
     align-items: center;
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
-    border-bottom: 1px solid var(--mist);
+    max-width: var(--max);
+    margin-inline: auto;
+    padding: clamp(1.5rem, 4vw, 3rem) var(--gutter);
   }
   @media (min-width: 900px) {
-    .featured {
-      grid-template-columns: 5fr 7fr;
+    .dock-stage {
+      grid-template-columns: 7fr 5fr;
     }
   }
-  .featured-text {
+  .dock-name,
+  .dock-ring {
+    display: none;
+  }
+  .dock-view {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-media);
+    cursor: pointer;
+  }
+  .dock-view img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dock-info {
     display: grid;
-    gap: 1rem;
+    gap: 0.75rem;
     justify-items: start;
+    align-content: center;
   }
-  .featured-name {
-    font-size: var(--step-3);
+  .dock-title {
+    font-size: var(--step-2);
   }
-  .featured-tagline {
+  .dock-tagline {
     font-size: var(--step-1);
     font-weight: 600;
     line-height: 1.3;
   }
-  .meta {
+  .dock-meta {
     font-size: var(--step--1);
   }
-  .featured-media,
-  .row-thumb {
-    display: block;
-    padding: 0;
-    border: 0;
-    background: var(--mist);
-    border-radius: var(--radius-media);
-    overflow: hidden;
-    cursor: pointer;
-  }
-  .featured-media img,
-  .row-thumb img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .featured-media:hover img,
-  .row-thumb:hover img {
-    transform: scale(1.03);
+
+  /* ---------- destinations: pinned scene (animations in styles/motion.css) ---------- */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-height: 620px) {
+      .dock {
+        height: 230vh;
+        view-timeline: --dock block;
+      }
+      /* Jump links land where the porthole is already open. */
+      .dock-anchor {
+        top: 112vh;
+      }
+      .dock-stage {
+        position: sticky;
+        top: var(--header-h);
+        height: calc(100svh - var(--header-h));
+        max-width: none;
+        padding: 0;
+        gap: 0;
+        overflow: hidden;
+        align-items: stretch;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+      }
+      .dock-port {
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .dock-name {
+        display: block;
+        position: absolute;
+        top: var(--fy);
+        margin-top: -0.5em;
+        font-size: clamp(3rem, 12vw, 12rem);
+        white-space: nowrap;
+      }
+      .dock-view {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+        border-radius: 0;
+        clip-path: circle(var(--port) at var(--fx) var(--fy));
+      }
+      .dock-view img {
+        object-position: var(--fx) var(--fy);
+        transform-origin: var(--fx) var(--fy);
+      }
+      .dock-view picture {
+        display: block;
+        height: 100%;
+      }
+      .dock-ring {
+        display: block;
+        position: absolute;
+        left: var(--fx);
+        top: var(--fy);
+        translate: -50% -50%;
+        width: calc(var(--port) * 2 + 2.5rem);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 2px dashed var(--orange);
+        pointer-events: none;
+      }
+      .dock-info {
+        padding: 1.25rem var(--gutter) 1.5rem;
+        background: var(--graphite);
+      }
+      @media (max-width: 899px) {
+        .dock-desc {
+          font-size: var(--step--1);
+          line-height: 1.5;
+        }
+      }
+      @media (min-width: 900px) {
+        .dock-port {
+          grid-area: 1 / 1 / 3 / 2;
+        }
+        .dock-info {
+          grid-area: 1 / 1 / 3 / 2;
+          place-self: end start;
+          position: relative;
+          width: 30rem;
+          margin: 0 0 var(--gutter) var(--gutter);
+          padding: 1.75rem;
+          border-radius: var(--radius-media);
+        }
+        .dock-flip .dock-info {
+          place-self: end;
+          margin: 0 var(--gutter) var(--gutter) 0;
+        }
+      }
+    }
   }
 
-  /* ---------- list ---------- */
-  .game-list {
-    list-style: none;
+  /* ---------- touchdown horizon ---------- */
+  .horizon {
+    position: relative;
+    height: clamp(9rem, 32vh, 20rem);
+    margin-top: 2rem;
+    overflow: hidden;
   }
-  .game-row {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    grid-template-areas:
-      'thumb main'
-      'thumb meta'
-      'cta cta';
-    gap: 0.5rem 1rem;
-    align-items: center;
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--mist);
-  }
-  .row-thumb { grid-area: thumb; }
-  .row-main { grid-area: main; }
-  .row-platforms { grid-area: meta; font-size: var(--step--1); }
-  .row-status { grid-area: meta; justify-self: end; }
-  .row-cta { grid-area: cta; }
-  @media (min-width: 900px) {
-    .game-row {
-      grid-template-columns: 11rem minmax(0, 1fr) 9rem 8rem 11rem;
-      grid-template-areas: 'thumb main platforms status cta';
-      gap: 1.5rem;
-    }
-    .row-platforms { grid-area: platforms; }
-    .row-status { grid-area: status; justify-self: start; }
-    .row-cta { justify-self: end; }
-  }
-  .row-name {
-    font-size: var(--step-2);
-  }
-  .row-open {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    letter-spacing: inherit;
-    text-align: left;
-    cursor: pointer;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.15em;
-    transition: text-decoration-color 0.15s ease;
-  }
-  .row-open:hover {
-    text-decoration-color: currentColor;
-  }
-  .row-tagline {
-    margin-top: 0.35rem;
+  .horizon span {
+    position: absolute;
+    left: -30%;
+    top: 0;
+    width: 160%;
+    height: 300%;
+    border-radius: 50%;
+    border-top: 3px solid var(--orange);
+    background: var(--lunar);
+    transform-origin: 50% 100%;
   }
 
   .games-after {
-    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: clamp(3rem, 7vw, 6rem);
     display: flex;
     flex-wrap: wrap;
     align-items: center;

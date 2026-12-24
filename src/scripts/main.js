@@ -55,7 +55,7 @@ document.addEventListener('click', (e) => {
         dlg.append(tpl.content.cloneNode(true));
         tpl.remove();
       }
-      lastTrigger = opener.matches('button, a') ? opener : opener.closest('li')?.querySelector('.row-open') || opener;
+      lastTrigger = opener.matches('button, a') ? opener : opener.closest('.dock')?.querySelector('button[data-dialog-open]') || opener;
       dlg.showModal();
       dlg.querySelector('[data-dialog-close]')?.focus();
       track('game_details', { game: opener.dataset.dialogOpen.replace(/^game-/, '') });

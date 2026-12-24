@@ -7,10 +7,21 @@
       "featured": true,
       "status": "available",
       "cta": "play",
-      "genre": { "en": "Career sim / Management", "es": "Simulación de carrera / Gestión" },
-      "schemaGenre": ["Simulation", "Management", "Card game"],
-      "platforms": ["Web"],
-      "languages": ["es"],
+      "genre": {
+        "en": "Career sim / Management",
+        "es": "Simulación de carrera / Gestión"
+      },
+      "schemaGenre": [
+        "Simulation",
+        "Management",
+        "Card game"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "languages": [
+        "es"
+      ],
       "tagline": {
         "en": "From NL2 in your bedroom to high-stakes legend.",
         "es": "De NL2 en tu habitación a leyenda de las high stakes."
@@ -20,15 +31,23 @@
         "es": "Un simulador de carrera en pixel art sobre un jugador de póker online. Elige tu especialidad (cash, torneos o Sit & Go) y empieza en los micro límites desde tu habitación: juega sesiones, estudia, descansa, cuida tu bankroll y controla el tilt camino de las high stakes. Es una simulación: sin dinero real y sin ninguna sala de póker real."
       },
       "links": [
-        { "store": "web", "url": "https://xfortuune.github.io/poker-tycoon/" }
+        {
+          "store": "web",
+          "url": "https://xfortuune.github.io/poker-tycoon/"
+        }
       ],
       "price": 0,
       "releaseDate": "2026-11-19",
       "trailerYoutubeId": "",
       "cover": "poker-tycoon/cover.png",
-      "screenshots": ["poker-tycoon/shot-1.png", "poker-tycoon/shot-2.png", "poker-tycoon/shot-3.png"],
+      "screenshots": [
+        "poker-tycoon/shot-1.png",
+        "poker-tycoon/shot-2.png",
+        "poker-tycoon/shot-3.png"
+      ],
       "inSchema": true,
-      "_todo": "TODO: confirm release date (taken from the GitHub repo) and add a YouTube trailer ID if you make one."
+      "_todo": "TODO: confirm release date (taken from the GitHub repo) and add a YouTube trailer ID if you make one.",
+      "focus": [50, 32]
     },
     {
       "slug": "oido-cocina",
@@ -36,10 +55,22 @@
       "featured": false,
       "status": "available",
       "cta": "play",
-      "genre": { "en": "Co-op cooking / Restaurant management", "es": "Cocina cooperativa / Gestión de restaurante" },
-      "schemaGenre": ["Cooking", "Party", "Management"],
-      "platforms": ["Web", "Discord"],
-      "languages": ["es"],
+      "genre": {
+        "en": "Co-op cooking / Restaurant management",
+        "es": "Cocina cooperativa / Gestión de restaurante"
+      },
+      "schemaGenre": [
+        "Cooking",
+        "Party",
+        "Management"
+      ],
+      "platforms": [
+        "Web",
+        "Discord"
+      ],
+      "languages": [
+        "es"
+      ],
       "tagline": {
         "en": "Run a burger joint with your friends. Orders in, plates out.",
         "es": "Saca adelante una hamburguesería con tus amigos. Entran comandas, salen platos."
@@ -49,15 +80,23 @@
         "es": "Un juego cooperativo de cocina en pixel art pensado para Discord Activities. Cocina y emplata hamburguesas contra el reloj y gestiona el restaurante entre días: carta, despensa, personal y misiones. Invita a tus amigos con el código de tu restaurante, supera desafíos o enfrentaos en el modo Versus."
       },
       "links": [
-        { "store": "web", "url": "https://oido-cocina-game.up.railway.app/" }
+        {
+          "store": "web",
+          "url": "https://oido-cocina-game.up.railway.app/"
+        }
       ],
       "price": 0,
       "releaseDate": "2026-11-11",
       "trailerYoutubeId": "",
       "cover": "oido-cocina/cover.png",
-      "screenshots": ["oido-cocina/shot-1.png", "oido-cocina/shot-2.png", "oido-cocina/shot-3.png"],
+      "screenshots": [
+        "oido-cocina/shot-1.png",
+        "oido-cocina/shot-2.png",
+        "oido-cocina/shot-3.png"
+      ],
       "inSchema": true,
-      "_todo": "TODO: confirm release date (taken from the GitHub repo). If the game has a public Discord Activity or server invite, add it as a second link."
+      "_todo": "TODO: confirm release date (taken from the GitHub repo). If the game has a public Discord Activity or server invite, add it as a second link.",
+      "focus": [21, 57]
     },
     {
       "slug": "muro-de-escudos",
@@ -65,10 +104,20 @@
       "featured": false,
       "status": "available",
       "cta": "play",
-      "genre": { "en": "Lane defense / Strategy", "es": "Defensa por carriles / Estrategia" },
-      "schemaGenre": ["Strategy", "Tower defense"],
-      "platforms": ["Web"],
-      "languages": ["es"],
+      "genre": {
+        "en": "Lane defense / Strategy",
+        "es": "Defensa por carriles / Estrategia"
+      },
+      "schemaGenre": [
+        "Strategy",
+        "Tower defense"
+      ],
+      "platforms": [
+        "Web"
+      ],
+      "languages": [
+        "es"
+      ],
       "tagline": {
         "en": "Hold the great hall against trolls and creatures of the North.",
         "es": "Defiende el gran salón de los trolls y criaturas del norte."
@@ -78,15 +127,23 @@
         "es": "Un juego de defensa por carriles de temática vikinga, inspirado en el folclore nórdico. Elige a tus defensores, recoge brasas y mantén el muro de escudos en 13 niveles: de la aldea al bosque oscuro, el fiordo, el glaciar y Jotunheim, donde espera el Gigante de hielo. Enfréntate a nisse, huldras, lindorms y maras, y desbloquea nueve tipos de defensores."
       },
       "links": [
-        { "store": "web", "url": "https://xfortuune.github.io/muro-de-escudos/" }
+        {
+          "store": "web",
+          "url": "https://xfortuune.github.io/muro-de-escudos/"
+        }
       ],
       "price": 0,
       "releaseDate": "2026-11-14",
       "trailerYoutubeId": "",
       "cover": "muro-de-escudos/cover.png",
-      "screenshots": ["muro-de-escudos/shot-1.png", "muro-de-escudos/shot-2.png", "muro-de-escudos/shot-3.png"],
+      "screenshots": [
+        "muro-de-escudos/shot-1.png",
+        "muro-de-escudos/shot-2.png",
+        "muro-de-escudos/shot-3.png"
+      ],
       "inSchema": true,
-      "_todo": "TODO: confirm release date (taken from the GitHub repo) and whether it should show as Out now or Open beta."
+      "_todo": "TODO: confirm release date (taken from the GitHub repo) and whether it should show as Out now or Open beta.",
+      "focus": [88, 42]
     }
   ]
 }

@@ -5,6 +5,7 @@ import { t, fill } from '../lib/i18n.js';
 interface Props { lang: 'en' | 'es' }
 const { lang } = Astro.props;
 const s = t(lang).studio;
+const missionWords = s.mission.split(/\s+/);
 ---
 <section class="section studio" id="studio" aria-labelledby="studio-title">
   <div class="wrap studio-grid">
@@ -14,9 +15,7 @@ const s = t(lang).studio;
       {site.features.aiMention && <p class="muted">{s.ai}</p>}
     </div>
     <div class="studio-detail">
-      <h3 class="display h3">{s.missionTitle}</h3>
-      <p class="mission">{s.mission}</p>
-      <h3 class="display h3 values-title">{s.valuesTitle}</h3>
+      <h3 class="display h3">{s.valuesTitle}</h3>
       <dl class="values">
         {s.values.map((v) => (
           <div>
@@ -26,6 +25,10 @@ const s = t(lang).studio;
         ))}
       </dl>
     </div>
+  </div>
+  <div class="wrap mission-block">
+    <h3 class="display h3">{s.missionTitle}</h3>
+    <p class="mission">{missionWords.map((w) => <><span class="mw" data-w={w}><span>{w}</span></span>{' '}</>)}</p>
   </div>
 </section>
 
@@ -52,12 +55,29 @@ const s = t(lang).studio;
     gap: 1rem;
     align-content: start;
   }
-  .mission {
-    font-size: var(--step-1);
-    line-height: 1.45;
+  .mission-block {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: var(--section);
   }
-  .values-title {
-    margin-top: 1.5rem;
+  .mission {
+    font-size: var(--step-4);
+    font-weight: 800;
+    font-stretch: var(--wide);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+  /* A hidden full-width copy reserves the space, so widening a word never reflows the text. */
+  .mw {
+    display: inline-grid;
+  }
+  .mw > span,
+  .mw::after {
+    grid-area: 1 / 1;
+  }
+  .mw::after {
+    content: attr(data-w);
+    visibility: hidden;
   }
   .values div {
     padding-block: 1rem;

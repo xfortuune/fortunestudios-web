@@ -86,6 +86,7 @@ wsl -d Ubuntu --cd /mnt/c/Users/Fortune/Desktop/fortunestudios-web -- npm run de
 | `releaseDate` | `YYYY-MM-DD` (empty if not announced) |
 | `trailerYoutubeId` | The ID part of the YouTube URL (`youtube.com/watch?v=THIS`). Empty = show the cover instead |
 | `cover`, `screenshots` | Paths relative to `src/assets/games/` |
+| `focus` | Optional `[x, y]` in % of the cover: where the porthole opens in the scroll scene. The info panel docks on the opposite side. Default `[50, 50]` |
 | `inSchema` | `true` to include it in Google structured data (`false` for unannounced games) |
 
 3. Run `npm run build` (or just save while `npm run dev` is running). The game appears in the list, its dialog, the JSON-LD, the meta description and the press kit ZIP.
