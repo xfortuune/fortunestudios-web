@@ -214,7 +214,8 @@
        --------------------------------------------------------------- */
     .newsletter {
       position: relative;
-      overflow: hidden;
+      /* clip, not hidden: hidden would become the scroller that view() timelines track, freezing them */
+      overflow: clip;
       isolation: isolate;
     }
     .newsletter::before {

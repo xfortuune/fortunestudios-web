@@ -18,13 +18,14 @@ const repeat = (arr, n) => Array.from({ length: n }, () => arr).flat();
     ))}
   </div>
   <div class="ticker-row ticker-phrases">
-    {repeat(phrases, 3).map((p) => <span class="ticker-item">{p}</span>)}
+    {repeat(phrases, 6).map((p) => <span class="ticker-item">{p}</span>)}
   </div>
 </div>
 
 <style>
   .ticker {
-    overflow: hidden;
+    /* clip, not hidden: hidden would become the scroller that view() timelines track, freezing them */
+    overflow: clip;
     padding-block: clamp(2rem, 5vw, 3.5rem);
     display: grid;
     gap: 0.75rem;

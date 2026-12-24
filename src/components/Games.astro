@@ -265,7 +265,8 @@ const fLink = primaryLink(featuredGame);
     position: relative;
     height: clamp(9rem, 32vh, 20rem);
     margin-top: 2rem;
-    overflow: hidden;
+    /* clip, not hidden: hidden would become the scroller that view() timelines track, freezing them */
+    overflow: clip;
   }
   .horizon span {
     position: absolute;
